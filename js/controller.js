@@ -1,18 +1,16 @@
 import { GameModel } from './model.js';
 import { GameView } from './view.js';
 
-// ==========================================
-// PADRÃO DE PROJETO: STATE PATTERN
-// ==========================================
-
 class MenuState {
   constructor(controller) {
     this.controller = controller;
   }
 
   enter() {
-    this.controller.model.reset();
-    this.controller.view.renderMenu(this.controller.model.sprintData.sprintGoal);
+    const phasesStatus = this.controller.model.getPhasesStatus();
+    this.controller.view.renderMenu(phasesStatus, (phaseNumber) => {
+      this.controller.startPhase(phaseNumber);
+    });
     this.controller.view.showScreen('menu');
   }
 }
@@ -30,20 +28,25 @@ class SprintState {
   loadCurrentDay() {
     const { model, view } = this.controller;
     const dayData = model.getCurrentDay();
+    const shuffledOptions = model.getCurrentOptions();
 
     view.renderHUD(model);
     view.renderKanban(model.totalTasks, model.tasksDone, false);
-    view.renderDay(dayData, (optionIndex) => this.handleDecision(optionIndex));
+    view.renderBurndown(model.remainingTasksHistory, model.totalTasks, model.getTotalDays());
+    view.renderDay(model.currentPhase, dayData, shuffledOptions, (optionIndex) =>
+      this.handleDecision(optionIndex)
+    );
   }
 
   handleDecision(optionIndex) {
     const { model, view } = this.controller;
     const chosenOption = model.processDecision(optionIndex);
-    const isLastDay = model.currentDayIndex === model.getTotalDays() - 1;
+    const isEnding = model.isBurnout || model.currentDayIndex === model.getTotalDays() - 1;
 
     view.renderHUD(model);
-    view.renderKanban(model.totalTasks, model.tasksDone, isLastDay);
-    view.renderFeedback(chosenOption, optionIndex, isLastDay);
+    view.renderKanban(model.totalTasks, model.tasksDone, isEnding);
+    view.renderBurndown(model.remainingTasksHistory, model.totalTasks, model.getTotalDays());
+    view.renderFeedback(chosenOption, optionIndex, isEnding, model.isBurnout);
   }
 
   advance() {
@@ -70,10 +73,6 @@ class ResultState {
   }
 }
 
-// ==========================================
-// CONTROLLER PRINCIPAL (MVC)
-// ==========================================
-
 class GameController {
   constructor() {
     this.model = new GameModel();
@@ -90,19 +89,51 @@ class GameController {
   }
 
   bindEvents() {
-    document.getElementById('btn-start').addEventListener('click', () => {
-      this.setState('sprint');
-    });
-
     document.getElementById('btn-next-day').addEventListener('click', () => {
       if (this.currentState instanceof SprintState) {
         this.currentState.advance();
       }
     });
 
+    document.getElementById('btn-next-phase').addEventListener('click', () => {
+      this.startPhase(this.model.currentPhase + 1);
+    });
+
     document.getElementById('btn-restart').addEventListener('click', () => {
+      this.startPhase(this.model.currentPhase);
+    });
+
+    document.getElementById('btn-menu').addEventListener('click', () => {
       this.setState('menu');
     });
+
+    document.getElementById('btn-reset-progress').addEventListener('click', () => {
+      this.model.resetProgress();
+      this.setState('menu');
+    });
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      const csvContent = this.model.generateMetricsCSV();
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `metricas_fase${this.model.currentPhase}_${Date.now()}.csv`;
+      link.click();
+
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  async startPhase(phaseNumber) {
+    try {
+      await this.model.loadPhase(phaseNumber);
+      this.setState('sprint');
+    } catch (error) {
+      alert(`Erro ao carregar a Fase ${phaseNumber}. Verifique se o arquivo fase${phaseNumber}.json existe.`);
+      console.error(error);
+    }
   }
 
   setState(stateName) {
@@ -110,19 +141,10 @@ class GameController {
     this.currentState.enter();
   }
 
-  async init() {
-    try {
-      await this.model.loadData();
-      this.setState('menu');
-    } catch (error) {
-      alert(
-        'Erro ao carregar os dados do jogo. Abra o projeto usando um servidor local (ex: extensão Live Server no VS Code) em vez de clicar diretamente no arquivo HTML.'
-      );
-      console.error(error);
-    }
+  init() {
+    this.setState('menu');
   }
 }
 
-// Inicializa o jogo
 const app = new GameController();
 app.init();

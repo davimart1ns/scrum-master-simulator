@@ -1,0 +1,165 @@
+{
+  "fase": 2,
+  "nivel": "Pleno",
+  "tituloFase": "Sprint de Crise e Débito Técnico",
+  "sprintGoal": "Estabilizar o módulo legado de autenticação e eliminar falhas críticas de segurança",
+  "tarefasIniciais": 5,
+  "moralInicial": 100,
+  "dias": [
+    {
+      "dia": 1,
+      "titulo": "Dia 1 — Planning em Sistema Legado",
+      "evento": "Ao estimar o backlog legado, o time descobre que não há testes automatizados e o risco de quebrar funcionalidades antigas é alto. Como você facilita?",
+      "opcoes": [
+        {
+          "texto": "Apoiar o time na inclusão de critérios de qualidade na Definition of Done e ajustar o escopo para caber testes básicos.",
+          "acertou": true,
+          "impactoMoral": 5,
+          "tarefasConcluidas": 1,
+          "pontos": 100,
+          "feedback": "Acerto! A Definition of Done garante transparência e qualidade mínima do incremento, evitando débito técnico oculto."
+        },
+        {
+          "texto": "Ignorar os testes nesta Sprint para entregar todas as 8 histórias prometidas ao cliente.",
+          "acertou": false,
+          "impactoMoral": -20,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! Sacrificar qualidade por velocidade aparente gera retrabalho e compromete a sustentabilidade do produto."
+        },
+        {
+          "texto": "Pedir ao Product Owner para decidir sozinho quanto tempo técnico cada tarefa vai levar.",
+          "acertou": false,
+          "impactoMoral": -15,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! O PO define o 'o quê' (valor), mas apenas os Developers estimam o 'como' e o esforço técnico."
+        }
+      ]
+    },
+    {
+      "dia": 2,
+      "titulo": "Dia 2 — Desenvolvedor Chave Ausente",
+      "evento": "O único desenvolvedor que conhecia o código legado ficou doente e não trabalhará pelos próximos dias. O time está travado.",
+      "opcoes": [
+        {
+          "texto": "Facilitar uma sessão rápida de alinhamento para o time redistribuir o trabalho em pair programming e compartilhar conhecimento.",
+          "acertou": true,
+          "impactoMoral": 5,
+          "tarefasConcluidas": 1,
+          "pontos": 100,
+          "feedback": "Acerto! Times Scrum são multifuncionais e autogerenciáveis; compartilhar conhecimento elimina gargalos individuais."
+        },
+        {
+          "texto": "Paralisar as tarefas dele até que ele se recupere e volte ao trabalho.",
+          "acertou": false,
+          "impactoMoral": -20,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! No Scrum, o Sprint Backlog pertence ao time inteiro, não a indivíduos isolados."
+        },
+        {
+          "texto": "Ligar para o desenvolvedor doente pedindo para ele trabalhar de casa mesmo com febre.",
+          "acertou": false,
+          "impactoMoral": -35,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro grave! Respeito às pessoas e ritmo sustentável são pilares do agilismo."
+        }
+      ]
+    },
+    {
+      "dia": 3,
+      "titulo": "Dia 3 — Atalho Técnico vs. Code Review",
+      "evento": "Para compensar o atraso, um desenvolvedor sugere pular o Code Review e subir o código direto na branch principal.",
+      "opcoes": [
+        {
+          "texto": "Relembrar o compromisso do time com a Definition of Done e ajudar a priorizar revisões rápidas entre pares.",
+          "acertou": true,
+          "impactoMoral": 5,
+          "tarefasConcluidas": 1,
+          "pontos": 100,
+          "feedback": "Acerto! O Scrum Master ajuda o time a manter o foco na criação de incrementos de alto valor que atendam à DoD."
+        },
+        {
+          "texto": "Aprovar o atalho para mostrar velocidade no gráfico de Burndown.",
+          "acertou": false,
+          "impactoMoral": -20,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! Manipular métricas ignorando padrões de qualidade destrói a confiabilidade do incremento."
+        },
+        {
+          "texto": "Assumir você mesmo a revisão do código para liberar os desenvolvedores.",
+          "acertou": false,
+          "impactoMoral": -10,
+          "tarefasConcluidas": 0,
+          "pontos": 20,
+          "feedback": "Erro! O Scrum Master facilita o processo, mas a responsabilidade técnica pelo incremento é dos Developers."
+        }
+      ]
+    },
+    {
+      "dia": 4,
+      "titulo": "Dia 4 — Bug Crítico em Produção",
+      "evento": "Um bug urgente apareceu em produção. O time consegue resolver, mas isso vai consumir metade do dia de dois desenvolvedores.",
+      "opcoes": [
+        {
+          "texto": "Envolver o PO para renegociar o escopo restante da Sprint sem comprometer a Sprint Goal.",
+          "acertou": true,
+          "impactoMoral": 10,
+          "tarefasConcluidas": 1,
+          "pontos": 100,
+          "feedback": "Acerto! O escopo pode ser renegociado com o PO conforme o time aprende mais durante a Sprint, mantendo a meta protegida."
+        },
+        {
+          "texto": "Manter todas as tarefas originais e exigir que o time vire a noite corrigindo o bug.",
+          "acertou": false,
+          "impactoMoral": -35,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! Sobrecarga constante gera burnout e aumenta a taxa de novos defeitos."
+        },
+        {
+          "texto": "Ignorar o bug em produção até a próxima Sprint Planning.",
+          "acertou": false,
+          "impactoMoral": -20,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! Problemas críticos de produção exigem adaptação rápida e transparência com o PO."
+        }
+      ]
+    },
+    {
+      "dia": 5,
+      "titulo": "Dia 5 — Retrospectiva de Crise",
+      "evento": "Na Sprint Retrospective, o clima está tenso e dois membros começam a culpar um ao outro pelos bugs da semana.",
+      "opcoes": [
+        {
+          "texto": "Conduzir a reunião focando em processos e ferramentas (sem caça às bruxas) e definir uma ação concreta de melhoria para a próxima Sprint.",
+          "acertou": true,
+          "impactoMoral": 10,
+          "tarefasConcluidas": 1,
+          "pontos": 100,
+          "feedback": "Acerto! A Retrospectiva busca aumentar qualidade e eficácia de forma construtiva, atacando causas raiz e não pessoas."
+        },
+        {
+          "texto": "Apontar publicamente quem errou mais linhas de código para servir de exemplo.",
+          "acertou": false,
+          "impactoMoral": -40,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! Quebrar a segurança psicológica destrói a colaboração e a transparência do time."
+        },
+        {
+          "texto": "Encerrar a reunião em 5 minutos sem definir plano de ação para evitar conflitos.",
+          "acertou": false,
+          "impactoMoral": -15,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! Evitar o problema impede a melhoria contínua (inspeção e adaptação)."
+        }
+      ]
+    }
+  ]
+}

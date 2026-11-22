@@ -34,10 +34,9 @@ body {
 
 .app-container {
   width: 100%;
-  max-width: 860px;
+  max-width: 920px;
 }
 
-/* Controle de Estados (Telas) */
 .screen {
   display: none;
   animation: fadeIn 0.3s ease;
@@ -52,12 +51,11 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Cards e Tipografia */
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 14px;
-  padding: 32px;
+  padding: 28px 32px;
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
 }
 
@@ -71,7 +69,7 @@ body {
   letter-spacing: 1px;
   padding: 4px 10px;
   border-radius: 6px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 h1 {
@@ -85,8 +83,8 @@ h1 span {
 }
 
 h2 {
-  font-size: 1.5rem;
-  margin-bottom: 12px;
+  font-size: 1.45rem;
+  margin-bottom: 10px;
 }
 
 .subtitle {
@@ -167,7 +165,7 @@ h2 {
   display: grid;
   grid-template-columns: 1fr 2fr 1fr 1fr;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .hud-item {
@@ -181,7 +179,7 @@ h2 {
 }
 
 .hud-label {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
   text-transform: uppercase;
   margin-bottom: 4px;
@@ -212,25 +210,34 @@ h2 {
   transition: width 0.4s ease, background-color 0.4s ease;
 }
 
-/* Mini Quadro Kanban */
+/* Grid de Métricas: Kanban + Burndown */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
 .kanban-board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 8px;
 }
 
-.kanban-col {
+.kanban-col, .burndown-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 10px;
   padding: 12px;
 }
 
-.kanban-col h4 {
-  font-size: 0.75rem;
+.kanban-col h4, .burndown-header h4 {
+  font-size: 0.72rem;
   color: var(--text-muted);
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
+}
+
+.kanban-col h4 {
   margin-bottom: 8px;
   border-bottom: 1px solid var(--border-color);
   padding-bottom: 6px;
@@ -238,17 +245,18 @@ h2 {
 
 .kanban-cards {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  min-height: 28px;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 75px;
 }
 
 .task-chip {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   padding: 4px 8px;
   border-radius: 4px;
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
+  text-align: center;
 }
 
 .task-chip.done {
@@ -256,17 +264,60 @@ h2 {
   color: var(--success-green);
 }
 
+/* Burndown Chart */
+.burndown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+
+.burndown-legend {
+  display: flex;
+  gap: 10px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.burndown-legend span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dot-ideal {
+  display: inline-block;
+  width: 12px;
+  height: 2px;
+  border-top: 2px dashed #6b7280;
+}
+
+.dot-real {
+  display: inline-block;
+  width: 12px;
+  height: 2px;
+  background: var(--primary-red);
+}
+
+.burndown-svg-wrapper svg {
+  width: 100%;
+  height: 85px;
+  display: block;
+}
+
 /* Opções de Decisão */
 .event-text {
-  font-size: 1.05rem;
-  line-height: 1.6;
-  margin-bottom: 22px;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  margin-bottom: 18px;
 }
 
 .options-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .option-btn {
@@ -274,9 +325,9 @@ h2 {
   color: var(--text-main);
   border: 1px solid var(--border-color);
   border-radius: 10px;
-  padding: 16px;
+  padding: 14px 16px;
   text-align: left;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   line-height: 1.4;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -306,8 +357,8 @@ h2 {
 
 /* Feedback de Erro e Acerto */
 .feedback-box {
-  margin-top: 22px;
-  padding: 18px;
+  margin-top: 18px;
+  padding: 16px;
   border-radius: 10px;
   border: 1px solid var(--border-color);
 }
@@ -330,13 +381,12 @@ h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .status-tag {
   font-weight: 800;
   font-size: 0.85rem;
-  letter-spacing: 0.5px;
 }
 
 .feedback-box.correct .status-tag { color: var(--success-green); }
@@ -350,7 +400,7 @@ h2 {
 
 .feedback-box p {
   line-height: 1.5;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 /* Tela de Resultado */
@@ -411,8 +461,148 @@ h2 {
 #result-history li.ok { border-left-color: var(--success-green); }
 #result-history li.fail { border-left-color: var(--error-red); }
 
-@media (max-width: 640px) {
-  .hud, .kanban-board, .result-grid, .initial-stats {
+@media (max-width: 720px) {
+  .hud, .metrics-grid, .kanban-board, .result-grid, .initial-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+.result-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-secondary {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary-red);
+  background: #23181b;
+}
+
+@media (max-width: 720px) {
+  .result-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   ESTILOS DA PROGRESSÃO DE FASES
+   ========================================== */
+.menu-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.menu-top-bar .badge {
+  margin-bottom: 0;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.btn-link:hover {
+  color: var(--primary-red);
+}
+
+.phases-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.phase-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+}
+
+.phase-card.unlocked:hover {
+  border-color: var(--primary-red);
+  transform: translateY(-3px);
+}
+
+.phase-card.locked {
+  opacity: 0.55;
+}
+
+.phase-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.phase-level {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(230, 46, 45, 0.15);
+  color: var(--primary-red);
+}
+
+.phase-status {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.phase-card h3 {
+  font-size: 1.08rem;
+  margin-bottom: 8px;
+}
+
+.phase-goal {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin-bottom: 18px;
+}
+
+.phase-btn {
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+
+.phase-btn:disabled {
+  background: #2a2a35;
+  color: #6b7280;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.result-actions-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 760px) {
+  .phases-grid, .result-actions-3 {
     grid-template-columns: 1fr;
   }
 }

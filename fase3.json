@@ -1,0 +1,165 @@
+{
+  "fase": 3,
+  "nivel": "Sênior",
+  "tituloFase": "Sprint de Go-Live e Lançamento",
+  "sprintGoal": "Concluir a homologação bancária e realizar o lançamento oficial (Go-Live) do portal",
+  "tarefasIniciais": 5,
+  "moralInicial": 100,
+  "dias": [
+    {
+      "dia": 1,
+      "titulo": "Dia 1 — Dependência Externa Bloqueante",
+      "evento": "O lançamento depende da aprovação de termos do departamento Jurídico, que costuma demorar 10 dias para responder.",
+      "opcoes": [
+        {
+          "texto": "Mapear a dependência já na Planning, escalar o impedimento organizacional junto à liderança e alinhar uma entrega incremental enquanto aguarda.",
+          "acertou": true,
+          "impactoMoral": 5,
+          "tarefasConcluidas": 1,
+          "pontos": 100,
+          "feedback": "Acerto! O Scrum Master atua além do time, removendo barreiras organizacionais entre equipes e departamentos."
+        },
+        {
+          "texto": "Deixar para avisar o Jurídico apenas na sexta-feira quando o código estiver pronto.",
+          "acertou": false,
+          "impactoMoral": -25,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! Postergar dependências externas inviabiliza o incremento pronto no fim da Sprint."
+        },
+        {
+          "texto": "Publicar o sistema sem os termos legais e resolver depois se houver reclamação.",
+          "acertou": false,
+          "impactoMoral": -35,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! Ignorar requisitos regulatórios coloca a organização em risco jurídico grave."
+        }
+      ]
+    },
+    {
+      "dia": 2,
+      "titulo": "Dia 2 — Microgerenciamento Executivo",
+      "evento": "Um diretor entra na Daily Scrum cobrando prazos individuais de cada programador e tentando redistribuir tarefas.",
+      "opcoes": [
+        {
+          "texto": "Explicar com diplomacia que a Daily é um evento interno dos Developers e convidá-lo para alinhar expectativas com o PO fora da reunião.",
+          "acertou": true,
+          "impactoMoral": 10,
+          "tarefasConcluidas": 1,
+          "pontos": 100,
+          "feedback": "Acerto! O Scrum Master protege o autogerenciamento do time e educa stakeholders sobre os eventos do Scrum."
+        },
+        {
+          "texto": "Deixar o diretor comandar a reunião e redistribuir as tarefas do quadro Kanban.",
+          "acertou": false,
+          "impactoMoral": -30,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! Permitir microgerenciamento externo anula a autonomia e o engajamento dos Developers."
+        },
+        {
+          "texto": "Discutir de forma ríspida com o diretor na frente de toda a equipe.",
+          "acertou": false,
+          "impactoMoral": -20,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! O Scrum Master atua como líder servidor e facilitador, resolvendo conflitos com inteligência emocional."
+        }
+      ]
+    },
+    {
+      "dia": 3,
+      "titulo": "Dia 3 — Falha no Teste de Carga",
+      "evento": "O teste de estresse mostrou lentidão quando 5.000 usuários acessam simultaneamente. Corrigir isso exige cortar uma funcionalidade secundária.",
+      "opcoes": [
+        {
+          "texto": "Facilitar a decisão entre PO e Developers para priorizar a performance e negociar o adiamento do item secundário.",
+          "acertou": true,
+          "impactoMoral": 5,
+          "tarefasConcluidas": 1,
+          "pontos": 100,
+          "feedback": "Acerto! Manter o foco na Sprint Goal (lançamento estável) vale mais do que entregar funcionalidades secundárias lentas."
+        },
+        {
+          "texto": "Lançar com lentidão mesmo e torcer para não haver muitos acessos no primeiro dia.",
+          "acertou": false,
+          "impactoMoral": -25,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! Qualidade não-funcional (performance) faz parte de um produto utilizável."
+        },
+        {
+          "texto": "Cancelar a Sprint inteira sem consultar o Product Owner.",
+          "acertou": false,
+          "impactoMoral": -30,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! Apenas o Product Owner tem autoridade para cancelar uma Sprint, e somente se a meta se tornar obsoleta."
+        }
+      ]
+    },
+    {
+      "dia": 4,
+      "titulo": "Dia 4 — Alinhamento com Marketing e Suporte",
+      "evento": "A equipe de suporte ao cliente avisa que não sabe como o novo fluxo de pagamento funciona para atender os usuários amanhã.",
+      "opcoes": [
+        {
+          "texto": "Organizar uma demonstração rápida de 20 minutos entre o PO, representantes do time e o suporte para alinhar o Go-Live.",
+          "acertou": true,
+          "impactoMoral": 5,
+          "tarefasConcluidas": 1,
+          "pontos": 100,
+          "feedback": "Acerto! Colaboração com stakeholders garante que o incremento gere valor real assim que for entregue."
+        },
+        {
+          "texto": "Dizer ao suporte para ler o código-fonte no repositório se quiser entender.",
+          "acertou": false,
+          "impactoMoral": -15,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! Falta de comunicação entre áreas compromete o sucesso do lançamento."
+        },
+        {
+          "texto": "Parar todo o desenvolvimento do dia para escrever um manual de 80 páginas.",
+          "acertou": false,
+          "impactoMoral": -20,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! Documentação excessiva que trava a entrega contraria o foco em software funcionando."
+        }
+      ]
+    },
+    {
+      "dia": 5,
+      "titulo": "Dia 5 — Sprint Review de Lançamento",
+      "evento": "Na Review final, os stakeholders elogiam o portal lançado e já trazem 12 ideias de evolução para o próximo trimestre.",
+      "opcoes": [
+        {
+          "texto": "Apoiar o PO na coleta dos feedbacks para atualizar o Product Backlog e celebrar a entrega com o time antes da Retrospectiva.",
+          "acertou": true,
+          "impactoMoral": 10,
+          "tarefasConcluidas": 1,
+          "pontos": 100,
+          "feedback": "Acerto! A Sprint Review é uma sessão de trabalho colaborativa para inspecionar o incremento e adaptar o Product Backlog."
+        },
+        {
+          "texto": "Prometer que todas as 12 ideias estarão prontas na semana que vem.",
+          "acertou": false,
+          "impactoMoral": -25,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! Comprometer prazos sem estimativa e priorização do PO viola o empirismo do Scrum."
+        },
+        {
+          "texto": "Transformar a Review em uma apresentação de slides sem mostrar o sistema funcionando.",
+          "acertou": false,
+          "impactoMoral": -15,
+          "tarefasConcluidas": 0,
+          "pontos": 0,
+          "feedback": "Erro! O foco da Sprint Review é inspecionar o incremento real e funcional."
+        }
+      ]
+    }
+  ]
+}
