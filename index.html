@@ -24,10 +24,9 @@
         <h1>SCRUM MASTER <span>SIMULATOR</span></h1>
         <p class="subtitle">
           Evolua de Scrum Master Júnior a Sênior superando Sprints cada vez mais desafiadoras. 
-          Conclua cada Sprint com pelo menos 4 entregas e 50% de moral para desbloquear a próxima fase.
+          Proteja o time, use suas ferramentas de facilitação e garanta entregas sustentáveis.
         </p>
 
-        <!-- Cards das 3 Fases -->
         <div id="phases-container" class="phases-grid"></div>
       </div>
     </section>
@@ -36,6 +35,7 @@
          ESTADO 2: TELA DE GAMEPLAY (SPRINT)
          ========================================== -->
     <section id="screen-sprint" class="screen">
+      <!-- HUD Superior -->
       <header class="hud">
         <div class="hud-item">
           <span class="hud-label">Progresso</span>
@@ -63,6 +63,51 @@
         </div>
       </header>
 
+      <!-- Barra de Equipe (Avatares + Reações) e Habilidades Táticas -->
+      <div class="team-powers-bar">
+        <div class="team-panel">
+          <div class="team-avatars" id="team-avatars">
+            <div class="dev-card" data-dev="Ana">
+              <span class="dev-face">😄</span>
+              <div>
+                <strong>Ana</strong>
+                <small>Backend</small>
+              </div>
+            </div>
+            <div class="dev-card" data-dev="Lucas">
+              <span class="dev-face">😄</span>
+              <div>
+                <strong>Lucas</strong>
+                <small>Frontend</small>
+              </div>
+            </div>
+            <div class="dev-card" data-dev="Mari">
+              <span class="dev-face">😄</span>
+              <div>
+                <strong>Mari</strong>
+                <small>QA / Testes</small>
+              </div>
+            </div>
+          </div>
+          <div id="team-speech" class="team-speech">
+            💬 <em>"Time pronto para iniciar a Sprint! Contamos com você."</em>
+          </div>
+        </div>
+
+        <div class="powers-panel">
+          <span class="hud-label">Ferramentas do Scrum Master (1x por Sprint)</span>
+          <div class="powers-buttons">
+            <button id="btn-power-shield" class="power-btn" title="Anula perda de moral se a próxima decisão falhar">
+              🛡️ Escudo Ágil
+            </button>
+            <button id="btn-power-coffee" class="power-btn" title="Recupera +15% de moral imediatamente">
+              ☕ Café & Alinhamento
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kanban + Burndown -->
       <div class="metrics-grid">
         <div class="kanban-board">
           <div class="kanban-col">
@@ -91,8 +136,12 @@
         </div>
       </div>
 
-      <main class="card event-card">
-        <span id="event-day-badge" class="badge">FASE 1 • DIA 1</span>
+      <!-- Área do Dilema Diário -->
+      <main id="event-card" class="card event-card">
+        <div class="event-top-row">
+          <span id="event-day-badge" class="badge">FASE 1 • DIA 1</span>
+          <span id="shield-active-tag" class="shield-tag hidden">🛡️ ESCUDO ATIVO</span>
+        </div>
         <h2 id="event-title">Carregando evento...</h2>
         <p id="event-description" class="event-text"></p>
 
@@ -114,7 +163,11 @@
          ========================================== -->
     <section id="screen-result" class="screen">
       <div class="card result-card">
-        <span id="result-badge" class="badge">SPRINT ENCERRADA</span>
+        <div class="result-top-row">
+          <span id="result-badge" class="badge">SPRINT ENCERRADA</span>
+          <span id="result-rank" class="rank-pill">Patente: Facilitador Ágil</span>
+        </div>
+
         <h2 id="result-title">Sprint Bem-Sucedida!</h2>
         <p id="result-subtitle" class="subtitle"></p>
 
@@ -132,6 +185,9 @@
             <strong id="final-tasks">5 / 5</strong>
           </div>
         </div>
+
+        <!-- Conquistas Desbloqueadas -->
+        <div id="badges-container" class="badges-box hidden"></div>
 
         <div class="retrospective-box">
           <h3>📋 Resumo da Sprint Review</h3>

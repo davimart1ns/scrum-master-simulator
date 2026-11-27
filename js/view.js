@@ -14,11 +14,18 @@ export class GameView {
     this.hudTasks = document.getElementById('hud-tasks');
     this.hudScore = document.getElementById('hud-score');
 
+    this.teamAvatars = document.getElementById('team-avatars');
+    this.teamSpeech = document.getElementById('team-speech');
+    this.btnPowerShield = document.getElementById('btn-power-shield');
+    this.btnPowerCoffee = document.getElementById('btn-power-coffee');
+    this.shieldActiveTag = document.getElementById('shield-active-tag');
+
     this.kanbanTodo = document.getElementById('kanban-todo');
     this.kanbanDoing = document.getElementById('kanban-doing');
     this.kanbanDone = document.getElementById('kanban-done');
     this.burndownContainer = document.getElementById('burndown-chart');
 
+    this.eventCard = document.getElementById('event-card');
     this.eventBadge = document.getElementById('event-day-badge');
     this.eventTitle = document.getElementById('event-title');
     this.eventDescription = document.getElementById('event-description');
@@ -31,16 +38,18 @@ export class GameView {
     this.btnNextDay = document.getElementById('btn-next-day');
 
     this.resultBadge = document.getElementById('result-badge');
+    this.resultRank = document.getElementById('result-rank');
     this.resultTitle = document.getElementById('result-title');
     this.resultSubtitle = document.getElementById('result-subtitle');
     this.finalScore = document.getElementById('final-score');
     this.finalMoral = document.getElementById('final-moral');
     this.finalTasks = document.getElementById('final-tasks');
+    this.badgesContainer = document.getElementById('badges-container');
     this.resultHistory = document.getElementById('result-history');
     this.btnNextPhase = document.getElementById('btn-next-phase');
   }
 
-  playSound(isSuccess) {
+  playSound(type) {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       const ctx = new AudioCtx();
@@ -50,14 +59,18 @@ export class GameView {
       osc.connect(gain);
       gain.connect(ctx.destination);
 
-      if (isSuccess) {
+      if (type === 'success') {
         osc.type = 'sine';
         osc.frequency.setValueAtTime(523.25, ctx.currentTime);
         osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.08);
+      } else if (type === 'power') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(440, ctx.currentTime);
+        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.1);
       } else {
         osc.type = 'sawtooth';
         osc.frequency.setValueAtTime(220, ctx.currentTime);
-        osc.frequency.setValueAtTime(175, ctx.currentTime + 0.1);
+        osc.frequency.setValueAtTime(165, ctx.currentTime + 0.1);
       }
 
       gain.gain.setValueAtTime(0.08, ctx.currentTime);
@@ -68,6 +81,24 @@ export class GameView {
     } catch {
       // Ignora bloqueio de áudio
     }
+  }
+
+  spawnFloatingText(text, isPositive, targetElement) {
+    if (!targetElement) return;
+    const rect = targetElement.getBoundingClientRect();
+    const el = document.createElement('div');
+    el.className = `floating-delta ${isPositive ? 'pos' : 'neg'}`;
+    el.textContent = text;
+    el.style.left = `${rect.left + rect.width / 2 - 25}px`;
+    el.style.top = `${rect.top}px`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1100);
+  }
+
+  triggerErrorShake() {
+    this.eventCard.classList.remove('shake');
+    void this.eventCard.offsetWidth; // força reflow para reiniciar animação
+    this.eventCard.classList.add('shake');
   }
 
   showScreen(screenKey) {
@@ -108,6 +139,44 @@ export class GameView {
 
       this.phasesContainer.appendChild(card);
     });
+  }
+
+  renderTeamAndPowers(model, customSpeech = null) {
+    // Atualiza expressão facial dos 3 devs conforme a moral
+    let face = '😄';
+    if (model.moral === 0) face = '🤯';
+    else if (model.moral < 40) face = '😰';
+    else if (model.moral < 70) face = '😐';
+
+    this.teamAvatars.querySelectorAll('.dev-face').forEach((el) => {
+      el.textContent = face;
+    });
+
+    if (customSpeech) {
+      this.teamSpeech.innerHTML = `💬 <em>"${customSpeech}"</em>`;
+    }
+
+    // Atualiza estado dos botões de habilidade
+    this.btnPowerShield.disabled = model.shieldUsed;
+    this.btnPowerShield.classList.toggle('active-shield', model.shieldArmed);
+    this.shieldActiveTag.classList.toggle('hidden', !model.shieldArmed);
+
+    this.btnPowerCoffee.disabled = model.coffeeUsed || model.moral >= 100;
+  }
+
+  getTeamReactionQuote(option) {
+    const quotesSuccess = [
+      'Ana (Backend): "Boa! Assim conseguimos manter o código limpo e entregar no prazo."',
+      'Lucas (Frontend): "Valeu por blindar o time, deu até ânimo para puxar a próxima tarefa!"',
+      'Mari (QA): "Excelente decisão! Com qualidade garantida, ninguém precisa virar a noite."'
+    ];
+    const quotesFail = [
+      'Ana (Backend): "Desse jeito o débito técnico vai explodir na sexta-feira..."',
+      'Lucas (Frontend): "Ninguém aguenta esse ritmo sem foco, estamos sobrecarregados."',
+      'Mari (QA): "Sem alinhamento e sem testes, vai chover bug em produção."'
+    ];
+    const list = option.acertou ? quotesSuccess : quotesFail;
+    return list[Math.floor(Math.random() * list.length)];
   }
 
   renderHUD(model) {
@@ -151,9 +220,9 @@ export class GameView {
 
   renderBurndown(remainingHistory, totalTasks, totalDays) {
     const width = 280;
-    const height = 85;
+    const height = 80;
     const padX = 18;
-    const padY = 12;
+    const padY = 10;
     const chartW = width - padX * 2;
     const chartH = height - padY * 2;
 
@@ -204,7 +273,19 @@ export class GameView {
   }
 
   renderFeedback(option, selectedIndex, isEnding, isBurnout) {
-    this.playSound(option.acertou);
+    this.playSound(option.acertou ? 'success' : 'error');
+
+    // Efeitos visuais de feedback
+    if (option.pontos > 0) {
+      this.spawnFloatingText(`+${option.pontos} pts`, true, this.hudScore);
+    }
+    if (option.impactoMoral !== 0) {
+      const sinal = option.impactoMoral > 0 ? `+${option.impactoMoral}%` : `${option.impactoMoral}%`;
+      this.spawnFloatingText(`${sinal} Moral`, option.impactoMoral > 0, this.hudMoralText);
+    }
+    if (!option.acertou && !option.shieldBlockedDamage) {
+      this.triggerErrorShake();
+    }
 
     const buttons = this.optionsContainer.querySelectorAll('.option-btn');
     buttons.forEach((btn, idx) => {
@@ -216,7 +297,9 @@ export class GameView {
 
     const sinalMoral = option.impactoMoral >= 0 ? `+${option.impactoMoral}%` : `${option.impactoMoral}%`;
     this.feedbackStatus.textContent = option.acertou ? '✅ DECISÃO ALINHADA AO SCRUM' : '❌ VIOLAÇÃO DE BOAS PRÁTICAS';
-    this.feedbackDelta.textContent = `+${option.pontos} pts | Moral ${sinalMoral}`;
+    this.feedbackDelta.textContent = option.shieldBlockedDamage
+      ? `+${option.pontos} pts | 🛡️ Dano bloqueado pelo Escudo`
+      : `+${option.pontos} pts | Moral ${sinalMoral}`;
     this.feedbackText.textContent = option.feedback;
 
     this.feedbackBox.classList.remove('hidden');
@@ -232,6 +315,8 @@ export class GameView {
   }
 
   renderResult(summary) {
+    this.resultRank.textContent = `Patente: ${summary.patente}`;
+
     if (summary.burnout) {
       this.resultBadge.textContent = `FASE ${summary.fase} • GAME OVER`;
       this.resultTitle.textContent = '💥 Sprint Cancelada por Burnout';
@@ -249,6 +334,17 @@ export class GameView {
       this.resultTitle.textContent = '⚠️ Sprint Comprometida';
       this.resultSubtitle.textContent =
         'Você precisa entregar pelo menos 4 tarefas e manter 50% de moral para liberar a próxima fase.';
+    }
+
+    // Renderiza Conquistas (Badges)
+    if (summary.badges.length > 0) {
+      this.badgesContainer.classList.remove('hidden');
+      this.badgesContainer.innerHTML = summary.badges
+        .map((b) => `<span class="achievement-pill">${b}</span>`)
+        .join('');
+    } else {
+      this.badgesContainer.classList.add('hidden');
+      this.badgesContainer.innerHTML = '';
     }
 
     if (summary.hasNextPhase) {

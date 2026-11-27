@@ -22,6 +22,10 @@ class SprintState {
 
   enter() {
     this.controller.view.showScreen('sprint');
+    this.controller.view.renderTeamAndPowers(
+      this.controller.model,
+      'Time pronto para iniciar a Sprint! Contamos com você.'
+    );
     this.loadCurrentDay();
   }
 
@@ -31,6 +35,7 @@ class SprintState {
     const shuffledOptions = model.getCurrentOptions();
 
     view.renderHUD(model);
+    view.renderTeamAndPowers(model);
     view.renderKanban(model.totalTasks, model.tasksDone, false);
     view.renderBurndown(model.remainingTasksHistory, model.totalTasks, model.getTotalDays());
     view.renderDay(model.currentPhase, dayData, shuffledOptions, (optionIndex) =>
@@ -42,8 +47,10 @@ class SprintState {
     const { model, view } = this.controller;
     const chosenOption = model.processDecision(optionIndex);
     const isEnding = model.isBurnout || model.currentDayIndex === model.getTotalDays() - 1;
+    const reactionQuote = view.getTeamReactionQuote(chosenOption);
 
     view.renderHUD(model);
+    view.renderTeamAndPowers(model, reactionQuote);
     view.renderKanban(model.totalTasks, model.tasksDone, isEnding);
     view.renderBurndown(model.remainingTasksHistory, model.totalTasks, model.getTotalDays());
     view.renderFeedback(chosenOption, optionIndex, isEnding, model.isBurnout);
@@ -92,6 +99,28 @@ class GameController {
     document.getElementById('btn-next-day').addEventListener('click', () => {
       if (this.currentState instanceof SprintState) {
         this.currentState.advance();
+      }
+    });
+
+    document.getElementById('btn-power-shield').addEventListener('click', () => {
+      if (this.model.useShield()) {
+        this.view.playSound('power');
+        this.view.renderTeamAndPowers(
+          this.model,
+          '🛡️ Escudo Ágil ativado! O time está protegido contra perda de moral nesta rodada.'
+        );
+      }
+    });
+
+    document.getElementById('btn-power-coffee').addEventListener('click', () => {
+      if (this.model.useCoffee()) {
+        this.view.playSound('power');
+        this.view.renderHUD(this.model);
+        this.view.spawnFloatingText('+15% Moral', true, this.view.hudMoralText);
+        this.view.renderTeamAndPowers(
+          this.model,
+          '☕ Pausa para o café e alinhamento! A energia da equipe subiu (+15% Moral).'
+        );
       }
     });
 

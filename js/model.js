@@ -38,6 +38,11 @@ export class GameModel {
     this.currentShuffledOptions = [];
     this.sessionStartTime = 0;
     this.dayStartTime = 0;
+
+    // Habilidades Táticas
+    this.shieldUsed = false;
+    this.shieldArmed = false;
+    this.coffeeUsed = false;
   }
 
   getPhasesStatus() {
@@ -55,14 +60,10 @@ export class GameModel {
 
   async loadPhase(phaseNumber) {
     const phaseInfo = this.phasesCatalog.find((p) => p.numero === phaseNumber);
-    if (!phaseInfo) {
-      throw new Error(`Fase ${phaseNumber} não encontrada.`);
-    }
+    if (!phaseInfo) throw new Error(`Fase ${phaseNumber} não encontrada.`);
 
     const response = await fetch(phaseInfo.arquivo);
-    if (!response.ok) {
-      throw new Error(`Não foi possível carregar ${phaseInfo.arquivo}.`);
-    }
+    if (!response.ok) throw new Error(`Não foi possível carregar ${phaseInfo.arquivo}.`);
 
     this.currentPhase = phaseNumber;
     this.sprintData = await response.json();
@@ -80,7 +81,24 @@ export class GameModel {
     this.remainingTasksHistory = [this.totalTasks];
     this.sessionStartTime = Date.now();
     this.dayStartTime = Date.now();
+    this.shieldUsed = false;
+    this.shieldArmed = false;
+    this.coffeeUsed = false;
     this.prepareCurrentDayOptions();
+  }
+
+  useShield() {
+    if (this.shieldUsed) return false;
+    this.shieldUsed = true;
+    this.shieldArmed = true;
+    return true;
+  }
+
+  useCoffee() {
+    if (this.coffeeUsed) return false;
+    this.coffeeUsed = true;
+    this.moral = Math.min(100, this.moral + 15);
+    return true;
   }
 
   prepareCurrentDayOptions() {
@@ -112,12 +130,21 @@ export class GameModel {
 
   processDecision(optionIndex) {
     const day = this.getCurrentDay();
-    const option = this.currentShuffledOptions[optionIndex];
+    const rawOption = this.currentShuffledOptions[optionIndex];
     const tempoDecisaoSegundos = Number(((Date.now() - this.dayStartTime) / 1000).toFixed(2));
 
-    this.moral = Math.max(0, Math.min(100, this.moral + option.impactoMoral));
-    this.tasksDone = Math.min(this.totalTasks, this.tasksDone + option.tarefasConcluidas);
-    this.score += option.pontos;
+    let impactoMoralFinal = rawOption.impactoMoral;
+    let shieldBlockedDamage = false;
+
+    if (this.shieldArmed && impactoMoralFinal < 0) {
+      impactoMoralFinal = 0;
+      shieldBlockedDamage = true;
+    }
+    this.shieldArmed = false;
+
+    this.moral = Math.max(0, Math.min(100, this.moral + impactoMoralFinal));
+    this.tasksDone = Math.min(this.totalTasks, this.tasksDone + rawOption.tarefasConcluidas);
+    this.score += rawOption.pontos;
 
     if (this.moral === 0) {
       this.isBurnout = true;
@@ -129,12 +156,16 @@ export class GameModel {
     this.history.push({
       dia: day.dia,
       titulo: day.titulo,
-      acertou: option.acertou,
-      escolha: option.texto,
+      acertou: rawOption.acertou,
+      escolha: rawOption.texto,
       tempoSegundos: tempoDecisaoSegundos
     });
 
-    return option;
+    return {
+      ...rawOption,
+      impactoMoral: impactoMoralFinal,
+      shieldBlockedDamage
+    };
   }
 
   nextDay() {
@@ -154,7 +185,6 @@ export class GameModel {
     const duracaoTotalSegundos = Number(((Date.now() - this.sessionStartTime) / 1000).toFixed(2));
     const totalAcertos = this.history.filter((item) => item.acertou).length;
 
-    // Desbloqueia a próxima fase se venceu
     if (metaAtingida && this.currentPhase < this.phasesCatalog.length) {
       if (this.maxUnlockedPhase < this.currentPhase + 1) {
         this.maxUnlockedPhase = this.currentPhase + 1;
@@ -162,11 +192,32 @@ export class GameModel {
       }
     }
 
+    // Cálculo de Patente
+    let patente = 'Scrum Master Aprendiz';
+    if (this.isBurnout) {
+      patente = 'Gerente Sob Pressão';
+    } else if (metaAtingida && totalAcertos === 5 && this.moral >= 90) {
+      patente = 'Lenda do Scrum';
+    } else if (metaAtingida && this.moral >= 75) {
+      patente = 'Guardião do Time';
+    } else if (metaAtingida) {
+      patente = 'Facilitador Ágil';
+    }
+
+    // Conquistas (Badges)
+    const badges = [];
+    if (totalAcertos === 5) badges.push('🏆 Gabarito Ágil (5/5 Acertos)');
+    if (!this.isBurnout && this.moral >= 85) badges.push('💚 Ritmo Sustentável (Moral ≥ 85%)');
+    if (metaAtingida && !this.shieldUsed && !this.coffeeUsed) badges.push('🎯 Sem Ajuda Extra');
+    if (metaAtingida && this.moral === 50) badges.push('🔥 Vitória no Limite');
+
     return {
       fase: this.currentPhase,
       hasNextPhase: metaAtingida && this.currentPhase < this.phasesCatalog.length,
       sucesso: metaAtingida,
       burnout: this.isBurnout,
+      patente,
+      badges,
       score: this.score,
       moral: this.moral,
       tasksDone: this.tasksDone,
@@ -192,11 +243,12 @@ export class GameModel {
       .join(' | ');
 
     const header =
-      'DataHora;Fase;Status;Pontuacao;MoralFinal_%;TarefasEntregues;Acertos;RodadasJogadas;DuracaoTotal_s;DetalhesPorDia';
+      'DataHora;Fase;Status;Patente;Pontuacao;MoralFinal_%;TarefasEntregues;Acertos;RodadasJogadas;DuracaoTotal_s;DetalhesPorDia';
     const row = [
       timestamp,
       summary.fase,
       status,
+      `"${summary.patente}"`,
       summary.score,
       summary.moral,
       `${summary.tasksDone}/${summary.totalTasks}`,
