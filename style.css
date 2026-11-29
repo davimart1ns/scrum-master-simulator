@@ -604,3 +604,196 @@ h2 { font-size: 1.4rem; margin-bottom: 10px; }
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================
+   COMPONENTE HERO: PERSONAGEM PROTAGONISTA
+   ========================================== */
+.hero-stage-card {
+  background: linear-gradient(135deg, #191924 0%, var(--bg-card) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-stage-card.state-confident {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.hero-stage-card.state-alert {
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
+.hero-stage-card.state-danger {
+  border-color: rgba(239, 68, 68, 0.7);
+  box-shadow: 0 0 22px rgba(239, 68, 68, 0.18);
+}
+
+.hero-main-area {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero-avatar-wrapper {
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-dialogue-box {
+  flex: 1;
+}
+
+.hero-header-tags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.hero-role-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--primary-red);
+}
+
+.hero-mood-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 99px;
+}
+
+.hero-mood-pill.ok {
+  background: var(--success-bg);
+  color: var(--success-green);
+}
+
+.hero-mood-pill.warn {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.hero-mood-pill.danger {
+  background: var(--error-bg);
+  color: var(--error-red);
+}
+
+.hero-dialogue-box h3 {
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+
+.hero-monologue {
+  font-size: 0.92rem;
+  color: var(--text-main);
+  background: var(--bg-elevated);
+  padding: 10px 14px;
+  border-radius: 8px;
+  border-left: 3px solid var(--primary-red);
+  line-height: 1.45;
+  font-style: italic;
+}
+
+.kanban-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.kanban-strip .kanban-col {
+  background: var(--bg-elevated);
+  padding: 8px 10px;
+}
+
+.kanban-strip .kanban-cards {
+  flex-direction: row;
+  flex-wrap: wrap;
+  min-height: 28px;
+}
+
+@media (max-width: 760px) {
+  .hero-main-area {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero-header-tags {
+    justify-content: center;
+  }
+  .kanban-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   GRÁFICO DE BURNDOWN NA SPRINT REVIEW
+   ========================================== */
+.review-burndown-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.review-burndown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.review-burndown-header h3 {
+  font-size: 0.98rem;
+  margin: 0;
+}
+
+.review-legend {
+  display: flex;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.review-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot-ideal {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  border-top: 2px dashed #6b7280;
+}
+
+.dot-real {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  background: var(--primary-red);
+}
+
+.review-burndown-svg svg {
+  width: 100%;
+  height: 145px;
+  display: block;
+}

@@ -36,8 +36,8 @@ class SprintState {
 
     view.renderHUD(model);
     view.renderTeamAndPowers(model);
+    view.renderHeroCharacter(model);
     view.renderKanban(model.totalTasks, model.tasksDone, false);
-    view.renderBurndown(model.remainingTasksHistory, model.totalTasks, model.getTotalDays());
     view.renderDay(model.currentPhase, dayData, shuffledOptions, (optionIndex) =>
       this.handleDecision(optionIndex)
     );
@@ -51,8 +51,13 @@ class SprintState {
 
     view.renderHUD(model);
     view.renderTeamAndPowers(model, reactionQuote);
+    view.renderHeroCharacter(
+      model,
+      chosenOption.acertou
+        ? 'Excelente escolha! Seguimos no ritmo certo.'
+        : 'Cuidado, essa decisão impactou o fluxo do time.'
+    );
     view.renderKanban(model.totalTasks, model.tasksDone, isEnding);
-    view.renderBurndown(model.remainingTasksHistory, model.totalTasks, model.getTotalDays());
     view.renderFeedback(chosenOption, optionIndex, isEnding, model.isBurnout);
   }
 
@@ -116,6 +121,7 @@ class GameController {
       if (this.model.useCoffee()) {
         this.view.playSound('power');
         this.view.renderHUD(this.model);
+        this.view.renderHeroCharacter(this.model, 'Pausa estratégica! A energia do time subiu.');
         this.view.spawnFloatingText('+15% Moral', true, this.view.hudMoralText);
         this.view.renderTeamAndPowers(
           this.model,

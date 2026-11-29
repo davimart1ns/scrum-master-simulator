@@ -20,10 +20,15 @@ export class GameView {
     this.btnPowerCoffee = document.getElementById('btn-power-coffee');
     this.shieldActiveTag = document.getElementById('shield-active-tag');
 
+    this.heroStage = document.getElementById('hero-stage');
+    this.heroAvatarBox = document.getElementById('hero-avatar-box');
+    this.heroMoodPill = document.getElementById('hero-mood-pill');
+    this.heroTitle = document.getElementById('hero-title');
+    this.heroMonologue = document.getElementById('hero-monologue');
+
     this.kanbanTodo = document.getElementById('kanban-todo');
     this.kanbanDoing = document.getElementById('kanban-doing');
     this.kanbanDone = document.getElementById('kanban-done');
-    this.burndownContainer = document.getElementById('burndown-chart');
 
     this.eventCard = document.getElementById('event-card');
     this.eventBadge = document.getElementById('event-day-badge');
@@ -46,6 +51,10 @@ export class GameView {
     this.finalTasks = document.getElementById('final-tasks');
     this.badgesContainer = document.getElementById('badges-container');
     this.resultHistory = document.getElementById('result-history');
+    this.btnNextPhase = document.getElementById('btn-next-phase');
+
+    this.resultHistory = document.getElementById('result-history');
+    this.resultBurndownChart = document.getElementById('result-burndown-chart');
     this.btnNextPhase = document.getElementById('btn-next-phase');
   }
 
@@ -96,8 +105,9 @@ export class GameView {
   }
 
   triggerErrorShake() {
+    if (!this.eventCard) return;
     this.eventCard.classList.remove('shake');
-    void this.eventCard.offsetWidth; // força reflow para reiniciar animação
+    void this.eventCard.offsetWidth;
     this.eventCard.classList.add('shake');
   }
 
@@ -142,7 +152,6 @@ export class GameView {
   }
 
   renderTeamAndPowers(model, customSpeech = null) {
-    // Atualiza expressão facial dos 3 devs conforme a moral
     let face = '😄';
     if (model.moral === 0) face = '🤯';
     else if (model.moral < 40) face = '😰';
@@ -156,7 +165,6 @@ export class GameView {
       this.teamSpeech.innerHTML = `💬 <em>"${customSpeech}"</em>`;
     }
 
-    // Atualiza estado dos botões de habilidade
     this.btnPowerShield.disabled = model.shieldUsed;
     this.btnPowerShield.classList.toggle('active-shield', model.shieldArmed);
     this.shieldActiveTag.classList.toggle('hidden', !model.shieldArmed);
@@ -177,6 +185,80 @@ export class GameView {
     ];
     const list = option.acertou ? quotesSuccess : quotesFail;
     return list[Math.floor(Math.random() * list.length)];
+  }
+
+  renderHeroCharacter(model, customQuote = null) {
+    if (!this.heroStage) return;
+
+    this.heroStage.classList.remove('state-confident', 'state-alert', 'state-danger');
+    this.heroMoodPill.classList.remove('ok', 'warn', 'danger');
+
+    let mood = 'confident';
+    let pillText = '🔥 No Controle';
+    let titleText = 'Liderança Servidora em Ação';
+    let defaultQuote = 'Time alinhado e focado na Sprint Goal. Vamos manter o ritmo sustentável!';
+    let auraColor = '#10b981';
+    let mouthPath = 'M 38 62 Q 50 72 62 62';
+    let browLeft = 'M 33 42 Q 39 39 44 42';
+    let browRight = 'M 56 42 Q 61 39 67 42';
+    let sweatDrop = '';
+
+    if (model.moral === 0) {
+      mood = 'danger';
+      pillText = '💥 Burnout';
+      titleText = 'Colapso da Equipe';
+      defaultQuote = 'A sobrecarga destruiu a moral do time. A Sprint precisou ser interrompida.';
+      auraColor = '#ef4444';
+      mouthPath = 'M 40 68 Q 50 58 60 68';
+      browLeft = 'M 33 39 L 44 44';
+      browRight = 'M 67 39 L 56 44';
+      sweatDrop = '<path d="M 74 36 Q 78 44 74 48 Q 70 44 74 36 Z" fill="#38bdf8" />';
+    } else if (model.moral < 45) {
+      mood = 'danger';
+      pillText = '😰 Sob Pressão';
+      titleText = 'Alerta Crítico de Moral';
+      defaultQuote = 'O time está exausto! Precisamos blindar o escopo ou usar o Café & Alinhamento.';
+      auraColor = '#ef4444';
+      mouthPath = 'M 39 66 Q 50 60 61 66';
+      browLeft = 'M 33 40 L 44 44';
+      browRight = 'M 67 40 L 56 44';
+      sweatDrop = '<path d="M 74 34 Q 78 42 74 46 Q 70 42 74 34 Z" fill="#38bdf8" />';
+    } else if (model.moral < 75) {
+      mood = 'alert';
+      pillText = '⚠️ Atenção';
+      titleText = 'Facilitando Impedimentos';
+      defaultQuote = 'Alguns desvios aconteceram, mas ainda podemos recuperar o ritmo da Sprint.';
+      auraColor = '#f59e0b';
+      mouthPath = 'M 40 64 L 60 64';
+    }
+
+    this.heroStage.classList.add(`state-${mood}`);
+    this.heroMoodPill.classList.add(
+      mood === 'confident' ? 'ok' : mood === 'alert' ? 'warn' : 'danger'
+    );
+    this.heroMoodPill.textContent = pillText;
+    this.heroTitle.textContent = titleText;
+    this.heroMonologue.textContent = `"${customQuote || defaultQuote}"`;
+
+    this.heroAvatarBox.innerHTML = `
+      <svg viewBox="0 0 100 100" width="92" height="92">
+        <circle cx="50" cy="52" r="42" fill="${auraColor}" fill-opacity="0.14" />
+        <path d="M 22 94 C 22 76, 78 76, 78 94 Z" fill="#e62e2d" />
+        <path d="M 42 76 L 50 86 L 58 76 Z" fill="#f4f4f6" />
+        <rect x="44" y="66" width="12" height="12" rx="4" fill="#f1c27d" />
+        <rect x="30" y="28" width="40" height="44" rx="18" fill="#ffdbac" />
+        <path d="M 28 42 C 28 20, 72 20, 72 42 C 68 32, 32 32, 28 42 Z" fill="#1f2937" />
+        <path d="M 27 46 C 27 22, 73 22, 73 46" fill="none" stroke="#9ca3af" stroke-width="3.5" />
+        <rect x="23" y="42" width="6" height="14" rx="3" fill="#e62e2d" />
+        <path d="M 26 54 Q 32 64 42 64" fill="none" stroke="#9ca3af" stroke-width="2" />
+        <path d="${browLeft}" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        <path d="${browRight}" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        <circle cx="39" cy="49" r="3" fill="#111827" />
+        <circle cx="61" cy="49" r="3" fill="#111827" />
+        <path d="${mouthPath}" stroke="#111827" stroke-width="2.8" stroke-linecap="round" fill="none" />
+        ${sweatDrop}
+      </svg>
+    `;
   }
 
   renderHUD(model) {
@@ -218,42 +300,6 @@ export class GameView {
     }
   }
 
-  renderBurndown(remainingHistory, totalTasks, totalDays) {
-    const width = 280;
-    const height = 80;
-    const padX = 18;
-    const padY = 10;
-    const chartW = width - padX * 2;
-    const chartH = height - padY * 2;
-
-    const getX = (dayIdx) => padX + (dayIdx / totalDays) * chartW;
-    const getY = (tasksLeft) => padY + ((totalTasks - tasksLeft) / totalTasks) * chartH;
-
-    const idealStart = `${getX(0)},${getY(totalTasks)}`;
-    const idealEnd = `${getX(totalDays)},${getY(0)}`;
-
-    const realPoints = remainingHistory
-      .map((val, idx) => `${getX(idx)},${getY(val)}`)
-      .join(' ');
-
-    const circles = remainingHistory
-      .map(
-        (val, idx) =>
-          `<circle cx="${getX(idx)}" cy="${getY(val)}" r="3.2" fill="#e62e2d" stroke="#14141a" stroke-width="1" />`
-      )
-      .join('');
-
-    this.burndownContainer.innerHTML = `
-      <svg viewBox="0 0 ${width} ${height}">
-        <line x1="${padX}" y1="${padY}" x2="${padX}" y2="${height - padY}" stroke="#2a2a35" stroke-width="1" />
-        <line x1="${padX}" y1="${height - padY}" x2="${width - padX}" y2="${height - padY}" stroke="#2a2a35" stroke-width="1" />
-        <line x1="${idealStart.split(',')[0]}" y1="${idealStart.split(',')[1]}" x2="${idealEnd.split(',')[0]}" y2="${idealEnd.split(',')[1]}" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4,3" />
-        <polyline fill="none" stroke="#e62e2d" stroke-width="2.2" points="${realPoints}" />
-        ${circles}
-      </svg>
-    `;
-  }
-
   renderDay(phaseNumber, dayData, shuffledOptions, onSelectOption) {
     this.eventBadge.textContent = `FASE ${phaseNumber} • DIA ${dayData.dia} DE 5`;
     this.eventTitle.textContent = dayData.titulo;
@@ -275,7 +321,6 @@ export class GameView {
   renderFeedback(option, selectedIndex, isEnding, isBurnout) {
     this.playSound(option.acertou ? 'success' : 'error');
 
-    // Efeitos visuais de feedback
     if (option.pontos > 0) {
       this.spawnFloatingText(`+${option.pontos} pts`, true, this.hudScore);
     }
@@ -336,7 +381,6 @@ export class GameView {
         'Você precisa entregar pelo menos 4 tarefas e manter 50% de moral para liberar a próxima fase.';
     }
 
-    // Renderiza Conquistas (Badges)
     if (summary.badges.length > 0) {
       this.badgesContainer.classList.remove('hidden');
       this.badgesContainer.innerHTML = summary.badges
@@ -358,6 +402,12 @@ export class GameView {
     this.finalMoral.textContent = `${summary.moral}%`;
     this.finalTasks.textContent = `${summary.tasksDone} / ${summary.totalTasks}`;
 
+    this.renderReviewBurndown(
+      summary.remainingTasksHistory,
+      summary.totalTasks,
+      summary.totalDays
+    );
+
     this.resultHistory.innerHTML = '';
     summary.history.forEach((item) => {
       const li = document.createElement('li');
@@ -365,5 +415,77 @@ export class GameView {
       li.innerHTML = `<strong>${item.titulo}:</strong> ${item.acertou ? 'Acerto' : 'Erro'} — ${item.escolha}`;
       this.resultHistory.appendChild(li);
     });
+  }
+  
+  renderReviewBurndown(remainingHistory, totalTasks, totalDays) {
+    if (!this.resultBurndownChart || !remainingHistory) return;
+
+    const width = 620;
+    const height = 145;
+    const padLeft = 34;
+    const padRight = 22;
+    const padTop = 14;
+    const padBottom = 24;
+    const chartW = width - padLeft - padRight;
+    const chartH = height - padTop - padBottom;
+
+    const getX = (dayIdx) => padLeft + (dayIdx / totalDays) * chartW;
+    const getY = (tasksLeft) => padTop + ((totalTasks - tasksLeft) / totalTasks) * chartH;
+
+    let gridLines = '';
+    for (let t = 0; t <= totalTasks; t++) {
+      const y = getY(t);
+      gridLines += `
+        <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#262633" stroke-width="1" />
+        <text x="${padLeft - 8}" y="${y + 4}" fill="#9ca3af" font-size="11" text-anchor="end">${t}</text>
+      `;
+    }
+
+    let xLabels = '';
+    for (let d = 0; d <= totalDays; d++) {
+      const x = getX(d);
+      const label = d === 0 ? 'Início' : `Dia ${d}`;
+      xLabels += `
+        <text x="${x}" y="${height - 5}" fill="#9ca3af" font-size="11" text-anchor="middle">${label}</text>
+      `;
+    }
+
+    const idealStart = `${getX(0)},${getY(totalTasks)}`;
+    const idealEnd = `${getX(totalDays)},${getY(0)}`;
+
+    const realCoords = remainingHistory.map((val, idx) => ({
+      x: getX(idx),
+      y: getY(val)
+    }));
+    const realPoints = realCoords.map((p) => `${p.x},${p.y}`).join(' ');
+
+    const firstPt = realCoords[0];
+    const lastPt = realCoords[realCoords.length - 1];
+    const baseY = getY(0);
+    const areaPoints = `${firstPt.x},${baseY} ${realPoints} ${lastPt.x},${baseY}`;
+
+    const circles = realCoords
+      .map(
+        (p) =>
+          `<circle cx="${p.x}" cy="${p.y}" r="4.2" fill="#e62e2d" stroke="#14141a" stroke-width="1.5" />`
+      )
+      .join('');
+
+    this.resultBurndownChart.innerHTML = `
+      <svg viewBox="0 0 ${width} ${height}">
+        <defs>
+          <linearGradient id="reviewBurndownGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e62e2d" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#e62e2d" stop-opacity="0.0" />
+          </linearGradient>
+        </defs>
+        ${gridLines}
+        ${xLabels}
+        <polygon points="${areaPoints}" fill="url(#reviewBurndownGrad)" />
+        <line x1="${idealStart.split(',')[0]}" y1="${idealStart.split(',')[1]}" x2="${idealEnd.split(',')[0]}" y2="${idealEnd.split(',')[1]}" stroke="#6b7280" stroke-width="2" stroke-dasharray="6,4" />
+        <polyline fill="none" stroke="#e62e2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${realPoints}" />
+        ${circles}
+      </svg>
+    `;
   }
 }

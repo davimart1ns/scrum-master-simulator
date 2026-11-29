@@ -4,14 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Scrum Master Simulator</title>
+  <link rel="icon" href="data:," />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app-container">
 
-    <!-- ==========================================
-         ESTADO 1: TELA INICIAL (SELETOR DE FASES)
-         ========================================== -->
+    <!-- ESTADO 1: TELA INICIAL (SELETOR DE FASES) -->
     <section id="screen-menu" class="screen active">
       <div class="card hero-card">
         <div class="menu-top-bar">
@@ -31,9 +30,7 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         ESTADO 2: TELA DE GAMEPLAY (SPRINT)
-         ========================================== -->
+    <!-- ESTADO 2: TELA DE GAMEPLAY (SPRINT) -->
     <section id="screen-sprint" class="screen">
       <!-- HUD Superior -->
       <header class="hud">
@@ -63,7 +60,7 @@
         </div>
       </header>
 
-      <!-- Barra de Equipe (Avatares + Reações) e Habilidades Táticas -->
+      <!-- Barra da Equipe + Ferramentas Táticas -->
       <div class="team-powers-bar">
         <div class="team-panel">
           <div class="team-avatars" id="team-avatars">
@@ -107,9 +104,24 @@
         </div>
       </div>
 
-      <!-- Kanban + Burndown -->
-      <div class="metrics-grid">
-        <div class="kanban-board">
+      <!-- COMPONENTE HERO: PROTAGONISTA SCRUM MASTER & KANBAN -->
+      <section id="hero-stage" class="hero-stage-card state-confident">
+        <div class="hero-main-area">
+          <div id="hero-avatar-box" class="hero-avatar-wrapper"></div>
+
+          <div class="hero-dialogue-box">
+            <div class="hero-header-tags">
+              <span class="hero-role-badge">PROTAGONISTA • SCRUM MASTER</span>
+              <span id="hero-mood-pill" class="hero-mood-pill ok">🔥 No Controle</span>
+            </div>
+            <h3 id="hero-title">Liderança Servidora em Ação</h3>
+            <p id="hero-monologue" class="hero-monologue">
+              "Time alinhado e backlog priorizado. Vamos garantir uma entrega de alto valor sem sobrecarregar ninguém!"
+            </p>
+          </div>
+        </div>
+
+        <div class="kanban-strip">
           <div class="kanban-col">
             <h4>TO DO</h4>
             <div id="kanban-todo" class="kanban-cards"></div>
@@ -123,18 +135,7 @@
             <div id="kanban-done" class="kanban-cards"></div>
           </div>
         </div>
-
-        <div class="burndown-card">
-          <div class="burndown-header">
-            <h4>BURNDOWN CHART</h4>
-            <div class="burndown-legend">
-              <span><i class="dot-ideal"></i> Ideal</span>
-              <span><i class="dot-real"></i> Real</span>
-            </div>
-          </div>
-          <div id="burndown-chart" class="burndown-svg-wrapper"></div>
-        </div>
-      </div>
+      </section>
 
       <!-- Área do Dilema Diário -->
       <main id="event-card" class="card event-card">
@@ -158,9 +159,7 @@
       </main>
     </section>
 
-    <!-- ==========================================
-         ESTADO 3: TELA DE ENCERRAMENTO (RESULTADO)
-         ========================================== -->
+    <!-- ESTADO 3: TELA DE ENCERRAMENTO (RESULTADO) -->
     <section id="screen-result" class="screen">
       <div class="card result-card">
         <div class="result-top-row">
@@ -186,8 +185,18 @@
           </div>
         </div>
 
-        <!-- Conquistas Desbloqueadas -->
         <div id="badges-container" class="badges-box hidden"></div>
+        <!-- Gráfico de Desempenho da Sprint Review -->
+        <div class="review-burndown-box">
+          <div class="review-burndown-header">
+            <h3>📉 Curva de Burndown da Sprint</h3>
+            <div class="review-legend">
+              <span><i class="dot-ideal"></i> Ritmo Ideal</span>
+              <span><i class="dot-real"></i> Entregas Reais</span>
+            </div>
+          </div>
+          <div id="result-burndown-chart" class="review-burndown-svg"></div>
+        </div>
 
         <div class="retrospective-box">
           <h3>📋 Resumo da Sprint Review</h3>

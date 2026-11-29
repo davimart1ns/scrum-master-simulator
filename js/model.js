@@ -225,6 +225,8 @@ export class GameModel {
       totalAcertos,
       rodadasJogadas: this.history.length,
       duracaoTotalSegundos,
+      totalDays: this.getTotalDays(),
+      remainingTasksHistory: this.remainingTasksHistory,
       history: this.history
     };
   }
