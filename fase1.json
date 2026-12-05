@@ -1,160 +1,162 @@
 {
-  "sprintGoal": "Entregar o módulo de checkout e pagamentos até sexta-feira",
-  "tarefasIniciais": 5,
+  "fase": 1,
+  "nivel": "Júnior",
+  "titulo": "Sprint de Adaptação",
   "moralInicial": 100,
+  "tarefasIniciais": 5,
   "dias": [
     {
       "dia": 1,
-      "titulo": "Dia 1 — Sprint Planning",
-      "evento": "O Product Owner trouxe 8 funcionalidades grandes, mas o time estima que só consegue entregar 5 com qualidade nesta semana. Como você facilita?",
+      "titulo": "Dia 1 — Sprint Planning e Estimativas",
+      "evento": "Durante a Sprint Planning do módulo de checkout, o Product Owner sugere incluir 7 histórias de usuário para impressionar a diretoria, embora a capacidade histórica do time seja de 5 histórias.",
       "opcoes": [
         {
-          "texto": "Apoiar a estimativa do time e negociar com o PO as 5 tarefas prioritárias para a meta.",
+          "texto": "Facilitar o diálogo entre PO e Developers para priorizar as 5 histórias mais valiosas alinhadas à Sprint Goal, mantendo o compromisso realista.",
           "acertou": true,
+          "pontos": 100,
           "impactoMoral": 5,
           "tarefasConcluidas": 1,
-          "pontos": 100,
-          "feedback": "Acerto! Segundo o Guia Scrum, os Developers definem quanto trabalho conseguem assumir na Sprint com base na sua capacidade real."
+          "feedback": "Correto! No Scrum, cabe aos Developers dimensionar quanto trabalho conseguem assumir na Sprint com base em sua capacidade empírica, garantindo foco na Sprint Goal."
         },
         {
-          "texto": "Aceitar as 8 tarefas para agradar o PO e pedir para o time correr.",
+          "texto": "Aceitar as 7 histórias para demonstrar ambição e combinar com o time de fazer horas extras caso falte tempo na sexta-feira.",
           "acertou": false,
+          "pontos": 0,
           "impactoMoral": -20,
           "tarefasConcluidas": 0,
-          "pontos": 0,
-          "feedback": "Erro! Assumir escopo acima da capacidade gera sobrecarga, queda de qualidade e compromete a meta da Sprint."
+          "feedback": "Violação do ritmo sustentável! Superestimar a capacidade logo na Planning gera sobrecarga, compromete a qualidade e reduz a previsibilidade da entrega."
         },
         {
-          "texto": "Escolher você mesmo quais 5 tarefas o time vai fazer sem consultar ninguém.",
+          "texto": "Definir você mesmo quais 5 histórias entrarão na Sprint para encerrar a reunião dentro do tempo e evitar atritos.",
           "acertou": false,
-          "impactoMoral": -15,
-          "tarefasConcluidas": 1,
           "pontos": 20,
-          "feedback": "Erro! O Scrum Master não manda no time; o time é autogerenciável e o PO prioriza o valor de negócio."
+          "impactoMoral": -15,
+          "tarefasConcluidas": 0,
+          "feedback": "O Scrum Master é um líder servidor, não um gerente que distribui tarefas. O time é autogerenciável e o PO é o responsável por ordenar o Product Backlog."
         }
       ]
     },
     {
       "dia": 2,
-      "titulo": "Dia 2 — Daily Scrum",
-      "evento": "Na Daily de 15 minutos, dois desenvolvedores começam uma discussão técnica profunda sobre arquitetura de banco de dados, passando de 25 minutos de reunião.",
+      "titulo": "Dia 2 — A Daily Scrum Virou Reunião de Status",
+      "evento": "Na Daily Scrum, os desenvolvedores estão olhando apenas para você, justificando atrasos em detalhes técnicos profundos e fazendo a reunião passar de 35 minutos.",
       "opcoes": [
         {
-          "texto": "Intervir com educação, encerrar a Daily no tempo e marcar uma conversa separada só entre os interessados.",
+          "texto": "Relembrar o objetivo da Daily (inspecionar o progresso rumo à Sprint Goal em 15 minutos) e orientar que discussões técnicas profundas ocorram logo após, apenas entre os interessados.",
           "acertou": true,
+          "pontos": 100,
           "impactoMoral": 5,
           "tarefasConcluidas": 1,
-          "pontos": 100,
-          "feedback": "Acerto! A Daily Scrum tem time-box de 15 minutos para alinhar o plano do dia. Discussões detalhadas devem ocorrer após a reunião."
+          "feedback": "Perfeito! A Daily Scrum é um evento de 15 minutos dos Developers para sincronizar o plano das próximas 24 horas, não um relatório de status para o Scrum Master."
         },
         {
-          "texto": "Deixar a discussão rolar por 1 hora com todo o time assistindo até resolverem.",
+          "texto": "Manter a reunião longa para resolver todos os problemas técnicos na hora com toda a equipe presente.",
           "acertou": false,
+          "pontos": 10,
           "impactoMoral": -15,
           "tarefasConcluidas": 0,
-          "pontos": 0,
-          "feedback": "Erro! Desrespeitar o time-box da Daily desperdiça tempo produtivo dos demais membros do time."
+          "feedback": "Estourar o timebox da Daily consome energia produtiva de quem não está envolvido no problema técnico específico e transforma o evento em algo cansativo."
         },
         {
-          "texto": "Cancelar as próximas Dailys da semana para o time não perder tempo conversando.",
+          "texto": "Cancelar as próximas Dailys da semana e pedir que cada dev envie um resumo escrito no chat para ganhar tempo.",
           "acertou": false,
-          "impactoMoral": -10,
-          "tarefasConcluidas": 0,
           "pontos": 0,
-          "feedback": "Erro! Eliminar a inspeção diária impede a detecção rápida de impedimentos."
+          "impactoMoral": -20,
+          "tarefasConcluidas": 0,
+          "feedback": "Suprimir eventos do Scrum reduz a transparência e a inspeção diária, fazendo com que impedimentos só sejam descobertos tarde demais."
         }
       ]
     },
     {
       "dia": 3,
-      "titulo": "Dia 3 — Mudança de Escopo",
-      "evento": "No meio da Sprint, um stakeholder aparece pedindo para adicionar um relatório urgente que não estava no Sprint Backlog.",
+      "titulo": "Dia 3 — Pedido Urgente Fora do Escopo",
+      "evento": "No meio da Sprint, um gerente comercial aborda diretamente o desenvolvedor Frontend pedindo para adicionar um cupom promocional que não estava no Sprint Backlog.",
       "opcoes": [
         {
-          "texto": "Proteger o time, recusar a inclusão imediata e orientar o stakeholder a falar com o PO para priorizar na próxima Sprint.",
+          "texto": "Intervir com diplomacia, proteger o foco do desenvolvedor e direcionar o gerente ao Product Owner para avaliar a entrada do item no Product Backlog.",
           "acertou": true,
-          "impactoMoral": 10,
-          "tarefasConcluidas": 1,
           "pontos": 100,
-          "feedback": "Acerto! Mudanças que colocam a meta da Sprint em risco não devem ser inseridas no meio do ciclo."
+          "impactoMoral": 5,
+          "tarefasConcluidas": 1,
+          "feedback": "Excelente! O Scrum Master protege o time contra interrupções externas e reforça que mudanças de prioridade passam pelo Product Owner sem colocar a Sprint Goal em risco."
         },
         {
-          "texto": "Adicionar o relatório na hora e exigir hora extra do time.",
+          "texto": "Autorizar o desenvolvedor a fazer o cupom rapidamente em paralelo para manter um bom relacionamento com a área comercial.",
           "acertou": false,
-          "impactoMoral": -30,
-          "tarefasConcluidas": 0,
           "pontos": 0,
-          "feedback": "Erro! Alterar o escopo sem negociação destrói a previsibilidade e derruba a moral da equipe."
-        },
-        {
-          "texto": "Pedir para um desenvolvedor fazer escondido sem avisar o Product Owner.",
-          "acertou": false,
           "impactoMoral": -20,
           "tarefasConcluidas": 0,
-          "pontos": 0,
-          "feedback": "Erro! Isso fere o pilar da Transparência do Scrum e desvia foco da meta acordada."
+          "feedback": "Aceitar trabalho oculto fora do Sprint Backlog quebra o foco, distorce as métricas de velocidade e ameaça a entrega planejada."
+        },
+        {
+          "texto": "Pedir ao desenvolvedor que diga ao gerente que não pode ajudar e voltar ao trabalho sem envolver o Product Owner.",
+          "acertou": false,
+          "pontos": 20,
+          "impactoMoral": -10,
+          "tarefasConcluidas": 0,
+          "feedback": "Embora proteja o escopo imediato, ignorar a necessidade de negócio sem conectá-la ao PO cria silos entre a equipe técnica e os stakeholders."
         }
       ]
     },
     {
       "dia": 4,
-      "titulo": "Dia 4 — Impedimento Técnico",
-      "evento": "O ambiente de homologação caiu e o time está bloqueado sem conseguir testar a integração de pagamento.",
+      "titulo": "Dia 4 — Impedimento de Ambiente de Pagamentos",
+      "evento": "A API sandbox do gateway de pagamento ficou fora do ar durante toda a manhã, travando duas histórias que dependem de integração.",
       "opcoes": [
         {
-          "texto": "Atuar imediatamente junto à equipe de infraestrutura para remover o impedimento enquanto o time adianta testes unitários.",
+          "texto": "Atuar na remoção do impedimento junto ao suporte externo enquanto apoia os Developers a criar mocks locais para validar as regras de negócio.",
           "acertou": true,
+          "pontos": 100,
           "impactoMoral": 5,
           "tarefasConcluidas": 1,
-          "pontos": 100,
-          "feedback": "Acerto! Remover impedimentos que bloqueiam o progresso do time é uma das principais responsabilidades do Scrum Master."
+          "feedback": "Muito bem! O Scrum Master atua ativamente na remoção de impedimentos organizacionais enquanto incentiva a autonomia técnica do time para contornar bloqueios."
         },
         {
-          "texto": "Dizer ao time para esperar o servidor voltar sozinho e ir adiantar seus relatórios.",
+          "texto": "Orientar o time a aguardar a normalização da API externa para não perder tempo escrevendo código temporário.",
           "acertou": false,
+          "pontos": 10,
+          "impactoMoral": -15,
+          "tarefasConcluidas": 0,
+          "feedback": "Ficar passivo diante de um impedimento desperdiça um dia inteiro de Sprint e compromete o fluxo contínuo de entregas."
+        },
+        {
+          "texto": "Mover as duas histórias para 'Done' considerando que a lógica já foi escrita, deixando o teste de integração para a próxima Sprint.",
+          "acertou": false,
+          "pontos": 0,
           "impactoMoral": -20,
           "tarefasConcluidas": 0,
-          "pontos": 0,
-          "feedback": "Erro! Deixar o time bloqueado sem agir atrasa as entregas da Sprint."
-        },
-        {
-          "texto": "Mandar o time subir o código direto em produção sem testar.",
-          "acertou": false,
-          "impactoMoral": -25,
-          "tarefasConcluidas": 0,
-          "pontos": 0,
-          "feedback": "Erro! Pular testes viola a Definition of Done (Definição de Pronto) e compromete a qualidade do incremento."
+          "feedback": "Uma história não testada não atende à Definition of Done (DoD). Declarar entrega incompleta viola o pilar da Transparência no Scrum."
         }
       ]
     },
     {
       "dia": 5,
-      "titulo": "Dia 5 — Sprint Review e Retrospectiva",
-      "evento": "Chegou sexta-feira. Uma tarefa ficou 80% pronta, mas ainda não passou pelos critérios de aceite. Como você conduz o encerramento?",
+      "titulo": "Dia 5 — Sprint Review com Stakeholders",
+      "evento": "Chegou a Sprint Review. Quatro histórias estão 100% prontas segundo a Definition of Done, mas a quinta história ainda falta validação final de QA.",
       "opcoes": [
         {
-          "texto": "Apresentar na Review apenas o que está 100% pronto, devolver o item incompleto ao Product Backlog e discutir melhorias na Retrospectiva.",
+          "texto": "Apresentar apenas o Incremento realmente concluído (4 histórias), colher feedback dos stakeholders e retornar a quinta história ao Product Backlog para repriorização.",
           "acertou": true,
+          "pontos": 100,
           "impactoMoral": 5,
           "tarefasConcluidas": 1,
-          "pontos": 100,
-          "feedback": "Acerto! Apenas incrementos que atendem à Definition of Done são entregues. Trabalho incompleto volta para o Backlog."
+          "feedback": "Exemplar! Na Sprint Review inspeciona-se apenas o Incremento que atende à Definition of Done. Trabalho inacabado volta ao Product Backlog com transparência."
         },
         {
-          "texto": "Marcar a tarefa como concluída mesmo inacabada para mostrar 100% de entrega no gráfico.",
+          "texto": "Apresentar slides explicando como a quinta história vai funcionar e contabilizá-la como entregue na Sprint.",
           "acertou": false,
-          "impactoMoral": -15,
-          "tarefasConcluidas": 0,
           "pontos": 0,
-          "feedback": "Erro! Falsificar o status viola a Transparência e gera débito técnico oculto."
-        },
-        {
-          "texto": "Pular a Sprint Retrospectiva para ganhar tempo e já começar a próxima Sprint.",
-          "acertou": false,
           "impactoMoral": -20,
           "tarefasConcluidas": 0,
-          "pontos": 0,
-          "feedback": "Erro! Sem a Retrospectiva, o time perde a oportunidade formal de inspecionar seu processo e melhorar."
+          "feedback": "Slides não substituem software funcionando. Contabilizar itens fora da Definition of Done mascara o progresso real e engana os stakeholders."
+        },
+        {
+          "texto": "Adiar a Sprint Review para a segunda-feira seguinte para dar tempo de concluir a quinta história antes de mostrar aos stakeholders.",
+          "acertou": false,
+          "pontos": 15,
+          "impactoMoral": -15,
+          "tarefasConcluidas": 0,
+          "feedback": "Sprints possuem duração fixa (timebox) e não são estendidas para terminar tarefas. A cadência regular é essencial para o empirismo."
         }
       ]
     }

@@ -1,163 +1,162 @@
 {
   "fase": 2,
   "nivel": "Pleno",
-  "tituloFase": "Sprint de Crise e Débito Técnico",
-  "sprintGoal": "Estabilizar o módulo legado de autenticação e eliminar falhas críticas de segurança",
+  "titulo": "Sprint de Crise e Legado",
+  "moralInicial": 85,
   "tarefasIniciais": 5,
-  "moralInicial": 100,
   "dias": [
     {
       "dia": 1,
-      "titulo": "Dia 1 — Planning em Sistema Legado",
-      "evento": "Ao estimar o backlog legado, o time descobre que não há testes automatizados e o risco de quebrar funcionalidades antigas é alto. Como você facilita?",
+      "titulo": "Dia 1 — Planning em Sistema Legado Sem Documentação",
+      "evento": "O time precisa refatorar o módulo legado de autenticação, mas o código é antigo e ninguém tem certeza da complexidade oculta das tarefas.",
       "opcoes": [
         {
-          "texto": "Apoiar o time na inclusão de critérios de qualidade na Definition of Done e ajustar o escopo para caber testes básicos.",
+          "texto": "Facilitar o refinamento colaborativo com Planning Poker para expor incertezas técnicas e incluir critérios de aceitação claros antes de fechar o compromisso.",
           "acertou": true,
+          "pontos": 100,
           "impactoMoral": 5,
           "tarefasConcluidas": 1,
-          "pontos": 100,
-          "feedback": "Acerto! A Definition of Done garante transparência e qualidade mínima do incremento, evitando débito técnico oculto."
+          "feedback": "Correto! Estimativas colaborativas revelam riscos ocultos e alinham o entendimento técnico entre todos os membros do Scrum Team."
         },
         {
-          "texto": "Ignorar os testes nesta Sprint para entregar todas as 8 histórias prometidas ao cliente.",
+          "texto": "Pedir ao Product Owner para decidir sozinho quanto tempo técnico cada tarefa vai levar para acelerar o início do desenvolvimento.",
           "acertou": false,
+          "pontos": 0,
+          "impactoMoral": -25,
+          "tarefasConcluidas": 0,
+          "feedback": "O PO define o valor de negócio ('o quê'), mas apenas os Developers têm propriedade técnica para estimar o esforço ('como' e 'quanto')."
+        },
+        {
+          "texto": "Ignorar a refatoração e programar apenas novas funcionalidades por cima do código legado para entregar mais rápido.",
+          "acertou": false,
+          "pontos": 10,
           "impactoMoral": -20,
           "tarefasConcluidas": 0,
-          "pontos": 0,
-          "feedback": "Erro! Sacrificar qualidade por velocidade aparente gera retrabalho e compromete a sustentabilidade do produto."
-        },
-        {
-          "texto": "Pedir ao Product Owner para decidir sozinho quanto tempo técnico cada tarefa vai levar.",
-          "acertou": false,
-          "impactoMoral": -15,
-          "tarefasConcluidas": 0,
-          "pontos": 0,
-          "feedback": "Erro! O PO define o 'o quê' (valor), mas apenas os Developers estimam o 'como' e o esforço técnico."
+          "feedback": "Acumular débito técnico em código legado sem saneamento aumenta exponencialmente o risco de falhas críticas em produção."
         }
       ]
     },
     {
       "dia": 2,
-      "titulo": "Dia 2 — Desenvolvedor Chave Ausente",
-      "evento": "O único desenvolvedor que conhecia o código legado ficou doente e não trabalhará pelos próximos dias. O time está travado.",
+      "titulo": "Dia 2 — Desenvolvedor Chave Ausente por Saúde",
+      "evento": "O único desenvolvedor Backend que conhecia a fundo o módulo de autenticação ficou doente e precisará se ausentar por dois dias.",
       "opcoes": [
         {
           "texto": "Facilitar uma sessão rápida de alinhamento para o time redistribuir o trabalho em pair programming e compartilhar conhecimento.",
           "acertou": true,
+          "pontos": 100,
           "impactoMoral": 5,
           "tarefasConcluidas": 1,
-          "pontos": 100,
-          "feedback": "Acerto! Times Scrum são multifuncionais e autogerenciáveis; compartilhar conhecimento elimina gargalos individuais."
+          "feedback": "Excelente! Equipes ágeis são multifuncionais e têm responsabilidade coletiva pelo código, evitando dependência de um único especialista."
         },
         {
-          "texto": "Paralisar as tarefas dele até que ele se recupere e volte ao trabalho.",
+          "texto": "Ligar para o desenvolvedor doente pedindo para ele conectar de casa por algumas horas para não atrasar a entrega.",
           "acertou": false,
-          "impactoMoral": -20,
-          "tarefasConcluidas": 0,
           "pontos": 0,
-          "feedback": "Erro! No Scrum, o Sprint Backlog pertence ao time inteiro, não a indivíduos isolados."
+          "impactoMoral": -30,
+          "tarefasConcluidas": 0,
+          "feedback": "Desrespeitar a saúde do colaborador destrói a confiança e a segurança psicológica da equipe, levando rapidamente ao burnout."
         },
         {
-          "texto": "Ligar para o desenvolvedor doente pedindo para ele trabalhar de casa mesmo com febre.",
+          "texto": "Paralisar todas as histórias de autenticação até o desenvolvedor retornar e deixar o restante do time ocioso.",
           "acertou": false,
-          "impactoMoral": -35,
+          "pontos": 15,
+          "impactoMoral": -15,
           "tarefasConcluidas": 0,
-          "pontos": 0,
-          "feedback": "Erro grave! Respeito às pessoas e ritmo sustentável são pilares do agilismo."
+          "feedback": "Centralizar conhecimento em uma única pessoa ('fator ônibus') trava o fluxo da Sprint e contraria a autogestão do time."
         }
       ]
     },
     {
       "dia": 3,
       "titulo": "Dia 3 — Atalho Técnico vs. Code Review",
-      "evento": "Para compensar o atraso, um desenvolvedor sugere pular o Code Review e subir o código direto na branch principal.",
+      "evento": "Para compensar o atraso do dia anterior, um desenvolvedor sugere pular o Code Review e os testes automatizados para subir o código direto na branch principal.",
       "opcoes": [
         {
           "texto": "Relembrar o compromisso do time com a Definition of Done e ajudar a priorizar revisões rápidas entre pares.",
           "acertou": true,
+          "pontos": 100,
           "impactoMoral": 5,
           "tarefasConcluidas": 1,
-          "pontos": 100,
-          "feedback": "Acerto! O Scrum Master ajuda o time a manter o foco na criação de incrementos de alto valor que atendam à DoD."
+          "feedback": "Muito bem! A Definition of Done é inegociável. Negociar qualidade gera falso progresso no curto prazo e retrabalho severo depois."
         },
         {
-          "texto": "Aprovar o atalho para mostrar velocidade no gráfico de Burndown.",
+          "texto": "Aprovar o atalho desta vez para manter a curva de entregas bonita até sexta-feira.",
           "acertou": false,
-          "impactoMoral": -20,
-          "tarefasConcluidas": 0,
           "pontos": 0,
-          "feedback": "Erro! Manipular métricas ignorando padrões de qualidade destrói a confiabilidade do incremento."
+          "impactoMoral": -25,
+          "tarefasConcluidas": 0,
+          "feedback": "Enfraquecer a Definition of Done compromete a integridade do Incremento e transforma o produto em uma bomba-relógio de bugs."
         },
         {
-          "texto": "Assumir você mesmo a revisão do código para liberar os desenvolvedores.",
+          "texto": "Assumir você mesmo a revisão técnica de todos os pull requests para liberar os desenvolvedores.",
           "acertou": false,
-          "impactoMoral": -10,
+          "pontos": 15,
+          "impactoMoral": -15,
           "tarefasConcluidas": 0,
-          "pontos": 20,
-          "feedback": "Erro! O Scrum Master facilita o processo, mas a responsabilidade técnica pelo incremento é dos Developers."
+          "feedback": "O Scrum Master não atua como revisor técnico nem gargalo operacional; a qualidade do código é responsabilidade coletiva dos Developers."
         }
       ]
     },
     {
       "dia": 4,
       "titulo": "Dia 4 — Bug Crítico em Produção",
-      "evento": "Um bug urgente apareceu em produção. O time consegue resolver, mas isso vai consumir metade do dia de dois desenvolvedores.",
+      "evento": "Um bug grave de sessão expirada surgiu no ambiente de produção, exigindo atuação imediata de dois desenvolvedores por metade do dia.",
       "opcoes": [
         {
-          "texto": "Envolver o PO para renegociar o escopo restante da Sprint sem comprometer a Sprint Goal.",
+          "texto": "Envolver o Product Owner para renegociar o escopo restante da Sprint sem comprometer a Sprint Goal principal.",
           "acertou": true,
-          "impactoMoral": 10,
-          "tarefasConcluidas": 1,
           "pontos": 100,
-          "feedback": "Acerto! O escopo pode ser renegociado com o PO conforme o time aprende mais durante a Sprint, mantendo a meta protegida."
+          "impactoMoral": 5,
+          "tarefasConcluidas": 1,
+          "feedback": "Perfeito! Quando surge um imprevisto crítico, o escopo do Sprint Backlog pode ser renegociado com o PO desde que a Sprint Goal seja preservada."
         },
         {
-          "texto": "Manter todas as tarefas originais e exigir que o time vire a noite corrigindo o bug.",
+          "texto": "Exigir que os dois desenvolvedores corrijam o bug de produção e ainda entreguem todas as histórias originais sem reduzir nada.",
           "acertou": false,
-          "impactoMoral": -35,
-          "tarefasConcluidas": 0,
           "pontos": 0,
-          "feedback": "Erro! Sobrecarga constante gera burnout e aumenta a taxa de novos defeitos."
+          "impactoMoral": -25,
+          "tarefasConcluidas": 0,
+          "feedback": "Adicionar trabalho emergencial sem ajustar o escopo restante pune a equipe por imprevistos e derruba a moral."
         },
         {
-          "texto": "Ignorar o bug em produção até a próxima Sprint Planning.",
+          "texto": "Ignorar o bug em produção até a próxima Sprint Planning para não alterar o planejamento atual.",
           "acertou": false,
+          "pontos": 0,
           "impactoMoral": -20,
           "tarefasConcluidas": 0,
-          "pontos": 0,
-          "feedback": "Erro! Problemas críticos de produção exigem adaptação rápida e transparência com o PO."
+          "feedback": "Agilidade significa responder a mudanças e proteger o valor entregue ao cliente, nunca ignorar falhas críticas em produção."
         }
       ]
     },
     {
       "dia": 5,
-      "titulo": "Dia 5 — Retrospectiva de Crise",
-      "evento": "Na Sprint Retrospective, o clima está tenso e dois membros começam a culpar um ao outro pelos bugs da semana.",
+      "titulo": "Dia 5 — Sprint Retrospective em Clima Tenso",
+      "evento": "Na Sprint Retrospective, o clima está pesado devido aos imprevistos da semana e dois membros começam a trocar acusações sobre quem atrasou as entregas.",
       "opcoes": [
         {
-          "texto": "Conduzir a reunião focando em processos e ferramentas (sem caça às bruxas) e definir uma ação concreta de melhoria para a próxima Sprint.",
+          "texto": "Conduzir a reunião com foco em processos, comunicação e ferramentas (sem caça às bruxas) e definir uma ação concreta de melhoria para a próxima Sprint.",
           "acertou": true,
+          "pontos": 100,
           "impactoMoral": 10,
           "tarefasConcluidas": 1,
-          "pontos": 100,
-          "feedback": "Acerto! A Retrospectiva busca aumentar qualidade e eficácia de forma construtiva, atacando causas raiz e não pessoas."
+          "feedback": "Excelente! A Sprint Retrospective busca melhoria contínua em ambiente seguro, gerando ações práticas para elevar eficácia e qualidade."
         },
         {
-          "texto": "Apontar publicamente quem errou mais linhas de código para servir de exemplo.",
+          "texto": "Apontar publicamente quem teve mais tarefas bloqueadas para servir de alerta na próxima Sprint.",
           "acertou": false,
-          "impactoMoral": -40,
-          "tarefasConcluidas": 0,
           "pontos": 0,
-          "feedback": "Erro! Quebrar a segurança psicológica destrói a colaboração e a transparência do time."
+          "impactoMoral": -30,
+          "tarefasConcluidas": 0,
+          "feedback": "Expor indivíduos destrói a confiança do time e impede que problemas reais sejam discutidos com transparência."
         },
         {
-          "texto": "Encerrar a reunião em 5 minutos sem definir plano de ação para evitar conflitos.",
+          "texto": "Encerrar a Retrospectiva em 5 minutos dizendo que foi apenas uma semana atípica e que não há nada a ajustar.",
           "acertou": false,
+          "pontos": 10,
           "impactoMoral": -15,
           "tarefasConcluidas": 0,
-          "pontos": 0,
-          "feedback": "Erro! Evitar o problema impede a melhoria contínua (inspeção e adaptação)."
+          "feedback": "Pular a inspeção e adaptação faz a equipe repetir exatamente os mesmos gargalos nas Sprints seguintes."
         }
       ]
     }

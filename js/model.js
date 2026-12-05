@@ -39,10 +39,10 @@ export class GameModel {
     this.sessionStartTime = 0;
     this.dayStartTime = 0;
 
-    // Habilidades Táticas
-    this.shieldUsed = false;
+    // Habilidades Táticas (1x por campanha)
+    this.shieldUsed = localStorage.getItem('sms_shield_used') === 'true';
     this.shieldArmed = false;
-    this.coffeeUsed = false;
+    this.coffeeUsed = localStorage.getItem('sms_coffee_used') === 'true';
   }
 
   getPhasesStatus() {
@@ -55,7 +55,12 @@ export class GameModel {
 
   resetProgress() {
     this.maxUnlockedPhase = 1;
+    this.shieldUsed = false;
+    this.shieldArmed = false;
+    this.coffeeUsed = false;
     localStorage.setItem('sms_unlocked_phase', '1');
+    localStorage.removeItem('sms_shield_used');
+    localStorage.removeItem('sms_coffee_used');
   }
 
   async loadPhase(phaseNumber) {
@@ -81,9 +86,7 @@ export class GameModel {
     this.remainingTasksHistory = [this.totalTasks];
     this.sessionStartTime = Date.now();
     this.dayStartTime = Date.now();
-    this.shieldUsed = false;
     this.shieldArmed = false;
-    this.coffeeUsed = false;
     this.prepareCurrentDayOptions();
   }
 
@@ -91,6 +94,7 @@ export class GameModel {
     if (this.shieldUsed) return false;
     this.shieldUsed = true;
     this.shieldArmed = true;
+    localStorage.setItem('sms_shield_used', 'true');
     return true;
   }
 
@@ -98,6 +102,7 @@ export class GameModel {
     if (this.coffeeUsed) return false;
     this.coffeeUsed = true;
     this.moral = Math.min(100, this.moral + 15);
+    localStorage.setItem('sms_coffee_used', 'true');
     return true;
   }
 
@@ -192,7 +197,6 @@ export class GameModel {
       }
     }
 
-    // Cálculo de Patente
     let patente = 'Scrum Master Aprendiz';
     if (this.isBurnout) {
       patente = 'Gerente Sob Pressão';
@@ -204,7 +208,6 @@ export class GameModel {
       patente = 'Facilitador Ágil';
     }
 
-    // Conquistas (Badges)
     const badges = [];
     if (totalAcertos === 5) badges.push('🏆 Gabarito Ágil (5/5 Acertos)');
     if (!this.isBurnout && this.moral >= 85) badges.push('💚 Ritmo Sustentável (Moral ≥ 85%)');

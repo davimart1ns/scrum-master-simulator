@@ -50,11 +50,8 @@ export class GameView {
     this.finalMoral = document.getElementById('final-moral');
     this.finalTasks = document.getElementById('final-tasks');
     this.badgesContainer = document.getElementById('badges-container');
-    this.resultHistory = document.getElementById('result-history');
-    this.btnNextPhase = document.getElementById('btn-next-phase');
-
-    this.resultHistory = document.getElementById('result-history');
     this.resultBurndownChart = document.getElementById('result-burndown-chart');
+    this.resultHistory = document.getElementById('result-history');
     this.btnNextPhase = document.getElementById('btn-next-phase');
   }
 
@@ -166,10 +163,12 @@ export class GameView {
     }
 
     this.btnPowerShield.disabled = model.shieldUsed;
+    this.btnPowerShield.textContent = model.shieldUsed ? '🛡️ Escudo (Usado)' : '🛡️ Escudo Ágil';
     this.btnPowerShield.classList.toggle('active-shield', model.shieldArmed);
     this.shieldActiveTag.classList.toggle('hidden', !model.shieldArmed);
 
     this.btnPowerCoffee.disabled = model.coffeeUsed || model.moral >= 100;
+    this.btnPowerCoffee.textContent = model.coffeeUsed ? '☕ Café (Usado)' : '☕ Café & Alinhamento';
   }
 
   getTeamReactionQuote(option) {
@@ -359,64 +358,6 @@ export class GameView {
     }
   }
 
-  renderResult(summary) {
-    this.resultRank.textContent = `Patente: ${summary.patente}`;
-
-    if (summary.burnout) {
-      this.resultBadge.textContent = `FASE ${summary.fase} • GAME OVER`;
-      this.resultTitle.textContent = '💥 Sprint Cancelada por Burnout';
-      this.resultSubtitle.textContent =
-        'A moral da equipe chegou a 0% antes do fim da Sprint. Sem sustentabilidade, o time parou.';
-    } else if (summary.sucesso) {
-      this.resultBadge.textContent = `FASE ${summary.fase} • CONCLUÍDA`;
-      this.resultTitle.textContent =
-        summary.fase === 3 ? '🏆 Campanha Concluída! Scrum Master Sênior!' : '🎉 Sprint Bem-Sucedida!';
-      this.resultSubtitle.textContent = summary.hasNextPhase
-        ? `Você desbloqueou a Fase ${summary.fase + 1}! Avance para enfrentar desafios de maior complexidade.`
-        : 'Parabéns! Você concluiu toda a jornada de Scrum Master com excelência.';
-    } else {
-      this.resultBadge.textContent = `FASE ${summary.fase} • INCOMPLETA`;
-      this.resultTitle.textContent = '⚠️ Sprint Comprometida';
-      this.resultSubtitle.textContent =
-        'Você precisa entregar pelo menos 4 tarefas e manter 50% de moral para liberar a próxima fase.';
-    }
-
-    if (summary.badges.length > 0) {
-      this.badgesContainer.classList.remove('hidden');
-      this.badgesContainer.innerHTML = summary.badges
-        .map((b) => `<span class="achievement-pill">${b}</span>`)
-        .join('');
-    } else {
-      this.badgesContainer.classList.add('hidden');
-      this.badgesContainer.innerHTML = '';
-    }
-
-    if (summary.hasNextPhase) {
-      this.btnNextPhase.classList.remove('hidden');
-      this.btnNextPhase.textContent = `Avançar para a Fase ${summary.fase + 1} →`;
-    } else {
-      this.btnNextPhase.classList.add('hidden');
-    }
-
-    this.finalScore.textContent = `${summary.score} pts`;
-    this.finalMoral.textContent = `${summary.moral}%`;
-    this.finalTasks.textContent = `${summary.tasksDone} / ${summary.totalTasks}`;
-
-    this.renderReviewBurndown(
-      summary.remainingTasksHistory,
-      summary.totalTasks,
-      summary.totalDays
-    );
-
-    this.resultHistory.innerHTML = '';
-    summary.history.forEach((item) => {
-      const li = document.createElement('li');
-      li.className = item.acertou ? 'ok' : 'fail';
-      li.innerHTML = `<strong>${item.titulo}:</strong> ${item.acertou ? 'Acerto' : 'Erro'} — ${item.escolha}`;
-      this.resultHistory.appendChild(li);
-    });
-  }
-  
   renderReviewBurndown(remainingHistory, totalTasks, totalDays) {
     if (!this.resultBurndownChart || !remainingHistory) return;
 
@@ -487,5 +428,63 @@ export class GameView {
         ${circles}
       </svg>
     `;
+  }
+
+  renderResult(summary) {
+    this.resultRank.textContent = `Patente: ${summary.patente}`;
+
+    if (summary.burnout) {
+      this.resultBadge.textContent = `FASE ${summary.fase} • GAME OVER`;
+      this.resultTitle.textContent = '💥 Sprint Cancelada por Burnout';
+      this.resultSubtitle.textContent =
+        'A moral da equipe chegou a 0% antes do fim da Sprint. Sem sustentabilidade, o time parou.';
+    } else if (summary.sucesso) {
+      this.resultBadge.textContent = `FASE ${summary.fase} • CONCLUÍDA`;
+      this.resultTitle.textContent =
+        summary.fase === 3 ? '🏆 Campanha Concluída! Scrum Master Sênior!' : '🎉 Sprint Bem-Sucedida!';
+      this.resultSubtitle.textContent = summary.hasNextPhase
+        ? `Você desbloqueou a Fase ${summary.fase + 1}! Avance para enfrentar desafios de maior complexidade.`
+        : 'Parabéns! Você concluiu toda a jornada de Scrum Master com excelência.';
+    } else {
+      this.resultBadge.textContent = `FASE ${summary.fase} • INCOMPLETA`;
+      this.resultTitle.textContent = '⚠️ Sprint Comprometida';
+      this.resultSubtitle.textContent =
+        'Você precisa entregar pelo menos 4 tarefas e manter 50% de moral para liberar a próxima fase.';
+    }
+
+    if (summary.badges.length > 0) {
+      this.badgesContainer.classList.remove('hidden');
+      this.badgesContainer.innerHTML = summary.badges
+        .map((b) => `<span class="achievement-pill">${b}</span>`)
+        .join('');
+    } else {
+      this.badgesContainer.classList.add('hidden');
+      this.badgesContainer.innerHTML = '';
+    }
+
+    if (summary.hasNextPhase) {
+      this.btnNextPhase.classList.remove('hidden');
+      this.btnNextPhase.textContent = `Avançar para a Fase ${summary.fase + 1} →`;
+    } else {
+      this.btnNextPhase.classList.add('hidden');
+    }
+
+    this.finalScore.textContent = `${summary.score} pts`;
+    this.finalMoral.textContent = `${summary.moral}%`;
+    this.finalTasks.textContent = `${summary.tasksDone} / ${summary.totalTasks}`;
+
+    this.renderReviewBurndown(
+      summary.remainingTasksHistory,
+      summary.totalTasks,
+      summary.totalDays
+    );
+
+    this.resultHistory.innerHTML = '';
+    summary.history.forEach((item) => {
+      const li = document.createElement('li');
+      li.className = item.acertou ? 'ok' : 'fail';
+      li.innerHTML = `<strong>${item.titulo}:</strong> ${item.acertou ? 'Acerto' : 'Erro'} — ${item.escolha}`;
+      this.resultHistory.appendChild(li);
+    });
   }
 }
